@@ -14,7 +14,7 @@
     "Adaptive Cards",
     "HTML / JSON"
   ],
-  "previewType": "pipeline",
+  "previewType": "image",
   "previewClass": "preview-three",
   "previewLabel": "Workflow overview",
   "pipelineSteps": [
@@ -77,5 +77,30 @@
     "Different business alerts require different schedules, output formats and send conditions.",
     "Row-level repeat policies help control repetitive messages while retaining visibility.",
     "Execution history and previews make SQL and delivery failures easier to investigate."
-  ]
+  ],
+  "images": [
+    {
+      "src": "projects/notification-scheduler/images/notification-dashboard.png",
+      "alt": "Notification dashboard — fictionalized demo screenshot",
+      "caption": "Fictional example notification list showing schedules, next run, previous execution and manual run controls."
+    },
+    {
+      "src": "projects/notification-scheduler/images/notification-history.png",
+      "alt": "Schedule and run history — fictionalized demo screenshot",
+      "caption": "Demonstration of row-level repeat policy, schedule status, execution outcomes, row counts and log access."
+    },
+    {
+      "src": "projects/notification-scheduler/images/notification-configurator.png",
+      "alt": "Visual SQL notification configurator — fictionalized demo screenshot",
+      "caption": "Read-only query configuration shown using a fictional reporting database and sample SQL."
+    },
+    {
+      "src": "projects/notification-scheduler/images/notification-json.png",
+      "alt": "JSON configuration editor — fictionalized demo screenshot",
+      "caption": "Illustrative configuration example using fictional identifiers, query and scheduling values. Not a production configuration."
+    }
+  ],
+  "image": "projects/notification-scheduler/images/notification-dashboard.png",
+  "imageAlt": "Notification dashboard — fictionalized demo screenshot",
+  "screenshotNote": "Fictionalized demonstration screenshots. Internal names, operational schedules, SQL and JSON have been replaced with illustrative values."
 }
