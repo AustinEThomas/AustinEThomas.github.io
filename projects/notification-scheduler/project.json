@@ -82,22 +82,26 @@
     {
       "src": "projects/notification-scheduler/images/notification-dashboard.png",
       "alt": "Notification dashboard — fictionalized demo screenshot",
-      "caption": "Fictional example notification list showing schedules, next run, previous execution and manual run controls."
-    },
-    {
-      "src": "projects/notification-scheduler/images/notification-history.png",
-      "alt": "Schedule and run history — fictionalized demo screenshot",
-      "caption": "Demonstration of row-level repeat policy, schedule status, execution outcomes, row counts and log access."
+      "caption": "The dashboard gives administrators one place to see active notifications, schedules, upcoming runs and the latest delivery status. From here they can open a notification or execute it manually.",
+      "title": "Notification dashboard"
     },
     {
       "src": "projects/notification-scheduler/images/notification-configurator.png",
       "alt": "Visual SQL notification configurator — fictionalized demo screenshot",
-      "caption": "Read-only query configuration shown using a fictional reporting database and sample SQL."
+      "caption": "The visual configurator sets the delivery channel, database and read-only SQL query. Administrators can change an alert without editing an independent scheduled script.",
+      "title": "Configure the notification"
     },
     {
       "src": "projects/notification-scheduler/images/notification-json.png",
       "alt": "JSON configuration editor — fictionalized demo screenshot",
-      "caption": "Illustrative configuration example using fictional identifiers, query and scheduling values. Not a production configuration."
+      "caption": "The JSON editor provides another way to manage a notification definition, including its query, schedule and delivery settings. The example uses fictional database and query values.",
+      "title": "Edit the same configuration as JSON"
+    },
+    {
+      "src": "projects/notification-scheduler/images/notification-history.png",
+      "alt": "Schedule and run history — fictionalized demo screenshot",
+      "caption": "After configuration, the detail page shows when the alert will run, its repeat policy, previous outcomes, result counts and expandable logs for troubleshooting.",
+      "title": "Review the schedule and run history"
     }
   ],
   "image": "projects/notification-scheduler/images/notification-dashboard.png",
