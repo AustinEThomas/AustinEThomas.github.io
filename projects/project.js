@@ -91,6 +91,16 @@ function render(project) {
         if (project.screenshotNote) cover.append(node("p", project.screenshotNote, "case-visual-note"));
         container.append(cover);
     }
+    if (project.pipelineSteps?.length) {
+        const flow = node("section");
+        flow.append(node("h2", "Workflow overview"));
+        const row = node("div", "", "case-flow");
+        project.pipelineSteps.forEach((step, i) => {
+            if (i) { const arrow = node("span", "→"); arrow.setAttribute("aria-hidden", "true"); row.append(arrow); }
+            row.append(node("strong", step));
+        });
+        flow.append(row); container.append(flow);
+    }
     const jump = node("nav", "", "case-jump");
     jump.setAttribute("aria-label", "Case study sections");
     const destinations = [["Overview", "overview"]];
@@ -119,16 +129,6 @@ function render(project) {
     architecture.id = "architecture";
     architecture.append(node("h2", "Technical architecture"), node("p", project.architecture || ""));
     container.append(architecture);
-    if (project.pipelineSteps?.length) {
-        const flow = node("section");
-        flow.append(node("h2", "Workflow overview"));
-        const row = node("div", "", "case-flow");
-        project.pipelineSteps.forEach((step, i) => {
-            if (i) { const arrow = node("span", "→"); arrow.setAttribute("aria-hidden", "true"); row.append(arrow); }
-            row.append(node("strong", step));
-        });
-        flow.append(row); container.append(flow);
-    }
     if (!implementation(project.technicalSections)) section("Features", project.features);
     section("Engineering challenges", project.challenges);
     section("Scope and limitations", project.scopeNote);
