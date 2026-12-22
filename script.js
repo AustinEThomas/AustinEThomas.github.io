@@ -15,17 +15,33 @@ menuButton.addEventListener("click", () => {
 
     menuButton.classList.toggle("active", isOpen);
     menuButton.setAttribute("aria-expanded", String(isOpen));
+    menuButton.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
     document.body.classList.toggle("menu-open", isOpen);
 });
 
 // Close the mobile menu after a navigation link is selected.
 navigationLinks.forEach((link) => {
     link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuButton.classList.remove("active");
-        menuButton.setAttribute("aria-expanded", "false");
-        document.body.classList.remove("menu-open");
+        closeMobileMenu();
     });
+});
+
+// Escape closes the mobile menu, and resizing to desktop releases scroll lock.
+function closeMobileMenu() {
+    navLinks.classList.remove("open");
+    menuButton.classList.remove("active");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open navigation menu");
+    document.body.classList.remove("menu-open");
+}
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && navLinks.classList.contains("open")) {
+        closeMobileMenu();
+        menuButton.focus();
+    }
+});
+window.matchMedia("(max-width: 720px)").addEventListener("change", event => {
+    if (!event.matches) closeMobileMenu();
 });
 
 // Add header styling and show the back-to-top button while scrolling.
