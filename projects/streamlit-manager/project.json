@@ -10,7 +10,7 @@
     "Streamlit",
     "Process Management"
   ],
-  "previewType": "pipeline",
+  "previewType": "image",
   "previewClass": "preview-one",
   "previewLabel": "Workflow overview",
   "pipelineSteps": [
@@ -26,7 +26,8 @@
     "Start, stop and restart controls",
     "Open applications in a browser",
     "Per-application logs",
-    "Process tracking and process-tree shutdown"
+    "Process tracking and process-tree shutdown",
+    "Bulk start and stop controls and folder refresh"
   ],
   "contribution": "Built the Windows desktop application, launcher discovery, process lifecycle management, app status refresh, browser navigation and individual log viewing.",
   "outcome": "Reduces routine command-line administration and gives the application operator a single place to manage and troubleshoot approximately ten Streamlit apps.",
@@ -49,7 +50,8 @@
       "title": "Process lifecycle",
       "bullets": [
         "Provide start, stop and restart controls for individual applications.",
-        "Track running processes and handle related process trees during shutdown."
+        "Track running processes and handle related process trees during shutdown.",
+        "Provide bulk start and stop controls and refresh discovered application folders."
       ]
     },
     {
@@ -70,5 +72,16 @@
   "challenges": [
     "Stopping a parent process may leave related child processes running; process-tree handling helps address this.",
     "An app can fail during startup, so status and log visibility are important."
-  ]
+  ],
+  "image": "projects/streamlit-manager/images/app-manager-demo.png",
+  "imageAlt": "Streamlit App Manager desktop interface with fictionalized app names and URLs",
+  "images": [
+    {
+      "src": "projects/streamlit-manager/images/app-manager-demo.png",
+      "alt": "Streamlit App Manager desktop interface with fictionalized app names and URLs",
+      "title": "Centralized application management",
+      "caption": "The desktop dashboard lists discovered applications, ports, running status and browser URLs. Operators can start or stop all apps, refresh the list, or start, stop, restart, open and view logs for a selected application. The example also shows an nginx process."
+    }
+  ],
+  "screenshotNote": "Fictionalized demonstration screenshot. Application names, ports, URLs and process ID have been replaced with illustrative values."
 }
