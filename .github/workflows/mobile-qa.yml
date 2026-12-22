@@ -1,0 +1,193 @@
+name: Portfolio mobile browser QA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - '**/*.css'
+      - '**/*.js'
+      - '**/*.json'
+      - '**/*.png'
+      - '**/*.webp'
+      - '**/*.jpg'
+      - '.github/workflows/mobile-qa.yml'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Test repository checkout or deployed public site'
+        type: choice
+        options: [checkout, live]
+        default: checkout
+
+permissions:
+  contents: read
+
+jobs:
+  responsive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: 'Small phone (320px)'
+            engine: chromium
+            width: 320
+            height: 640
+          - device: 'Android phone (393px)'
+            engine: chromium
+            width: 393
+            height: 851
+          - device: 'iPhone (390px)'
+            engine: webkit
+            width: 390
+            height: 844
+          - device: 'Tablet (768px)'
+            engine: chromium
+            width: 768
+            height: 1024
+          - device: 'Desktop (1440px)'
+            engine: chromium
+            width: 1440
+            height: 900
+    name: ${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test tools
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Test navigation, rendering and images
+        env:
+          WIDTH: ${{ matrix.width }}
+          HEIGHT: ${{ matrix.height }}
+          ENGINE: ${{ matrix.engine }}
+          TARGET: ${{ inputs.target || 'checkout' }}
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/portfolio-server.log 2>&1 &
+          mkdir -p qa-screenshots
+          node --input-type=commonjs <<'NODE'
+          const { chromium, webkit } = require('playwright');
+          const fs = require('node:fs');
+          const assert = require('node:assert/strict');
+          const width = Number(process.env.WIDTH);
+          const height = Number(process.env.HEIGHT);
+          const mobile = width < 768;
+          const base = process.env.TARGET === 'live' ? 'https://austinethomas.github.io/' : 'http://127.0.0.1:8000/';
+          const ids = JSON.parse(fs.readFileSync('projects/manifest.json', 'utf8'));
+          const engine = process.env.ENGINE === 'webkit' ? webkit : chromium;
+          const failures = [];
+          async function run() {
+            const browser = await engine.launch();
+            try {
+            const ctx = await browser.newContext({
+              viewport: { width, height }, screen: { width, height },
+              isMobile: mobile, hasTouch: width < 1024, deviceScaleFactor: mobile ? 2 : 1,
+              reducedMotion: 'reduce'
+            });
+            const page = await ctx.newPage();
+            const errors = [];
+            page.on('pageerror', error => errors.push(error.message));
+            async function inspect(label) {
+              await page.evaluate(() => document.fonts.ready);
+              const sizes = await page.evaluate(() => ({
+                viewport: document.documentElement.clientWidth,
+                scroll: document.documentElement.scrollWidth,
+                inner: innerWidth,
+                overflowing: [...document.querySelectorAll('body *')].filter(el => {
+                  const r = el.getBoundingClientRect();
+                  const s = getComputedStyle(el);
+                  return r.width > 0 && s.visibility !== 'hidden' && s.display !== 'none' &&
+                    (r.right > innerWidth + 2 || r.left < -2) && s.position !== 'absolute';
+                }).slice(0, 10).map(el => el.tagName + '.' + String(el.className).slice(0,80))
+              }));
+              assert.ok(sizes.scroll <= sizes.viewport + 1, label + ': horizontal overflow ' + JSON.stringify(sizes));
+              if (mobile) assert.equal(sizes.inner, width, label + ': mobile viewport mismatch');
+              for (const img of await page.locator('img').all()) {
+                await img.scrollIntoViewIfNeeded();
+                await img.evaluate(el => el.decode());
+                assert.ok(await img.evaluate(el => el.naturalWidth > 0), label + ': broken image');
+              }
+              assert.deepEqual(errors.splice(0), [], label + ': uncaught JS errors');
+              await page.evaluate(() => scrollTo(0, 0));
+              console.log('PASS ' + label + ' | ' + sizes.viewport + 'px | ' + await page.locator('img').count() + ' loaded images');
+            }
+            async function attempt(label, fn) {
+              try { await fn(); }
+              catch (error) {
+                failures.push(label + ': ' + error.message);
+                console.error('FAIL ' + label, error);
+                await page.screenshot({ path: 'qa-screenshots/failure-' + label + '.png', fullPage: true }).catch(() => {});
+              }
+            }
+            let response;
+            await attempt('homepage', async () => {
+              response = await page.goto(base, {waitUntil:'domcontentloaded'});
+              assert.ok(response.ok());
+              await page.locator('#projectsGrid .project-card').first().waitFor();
+              assert.equal(await page.locator('#projectsGrid .project-card').count(), ids.length);
+              assert.equal(await page.locator('#projectsGrid a[href*="projects/?id="]').count(), ids.length);
+              await inspect('homepage');
+              await page.screenshot({path:'qa-screenshots/homepage.png', fullPage:true});
+            });
+            await attempt('navigation', async () => {
+              if (mobile) {
+                const menu = page.locator('#menuButton');
+                assert.ok(await menu.isVisible(), 'Missing mobile menu');
+                await menu.click();
+                assert.equal(await menu.getAttribute('aria-expanded'), 'true');
+                await page.locator('#navLinks a[href="#projects"]').click();
+                assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+                assert.equal(await page.evaluate(() => location.hash), '#projects');
+                await menu.click();
+                await page.keyboard.press('Escape');
+                assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+              } else {
+                await page.locator('#navLinks a[href="#projects"]').click();
+                assert.equal(await page.evaluate(() => location.hash), '#projects');
+              }
+            });
+            for (const id of ids) {
+              await attempt(id, async () => {
+                errors.length = 0;
+                const r = await page.goto(new URL('projects/?id=' + id, base).href);
+                assert.ok(r.ok());
+                const title = page.locator('#caseStudy h1');
+                await title.waitFor();
+                assert.notEqual(await title.textContent(), 'Project unavailable');
+                await inspect(id);
+                if (['mtr-extraction','notification-scheduler'].includes(id)) {
+                  assert.ok(await page.locator('.case-cover').isVisible(), 'Missing visual-first cover');
+                  const images = page.locator('#caseStudy .case-shot img');
+                  assert.equal(await images.count(), id === 'mtr-extraction' ? 5 : 4);
+                  for (const link of await page.locator('.case-shot a.image-open').all()) {
+                    const href = await link.getAttribute('href');
+                    assert.ok(href && (await ctx.request.get(new URL(href, page.url()).href)).ok(), 'Broken full-size image link');
+                  }
+                  await page.screenshot({path:'qa-screenshots/' + id + '.png', fullPage:true});
+                }
+              });
+            }
+            await attempt('return-to-projects', async () => {
+              const back = page.getByRole('link', {name:/Back to all projects/i});
+              await back.click();
+              await page.locator('#projectsGrid .project-card').first().waitFor();
+              assert.equal(await page.evaluate(() => location.hash), '#projects');
+            });
+            await ctx.close();
+            } finally { await browser.close(); }
+            if(failures.length) throw Error(failures.join('\n'));
+          }
+          run().catch(error => { console.error(error); process.exitCode = 1; });
+          NODE
+      - name: Upload browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-qa-${{ matrix.engine }}-${{ matrix.width }}
+          path: qa-screenshots/
+          retention-days: 7
