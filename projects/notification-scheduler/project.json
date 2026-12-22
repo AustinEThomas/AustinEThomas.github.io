@@ -69,7 +69,8 @@
     {
       "title": "Integrated operational use cases",
       "bullets": [
-        "Support FANUC status alerts, setup-labor alerts, ETL freshness and failure notifications, and MTR review reminders."
+        "FANUC machine alerting: query existing machine records in RDS, combine current and historical statuses with downtime, detect prolonged interruptions or missing updates, and notify the appropriate shop cell in Teams. The upstream machine-data ingestion was built separately.",
+        "ETL data freshness and failure notifications, setup-labor alerts, and MTR review reminders."
       ]
     }
   ],

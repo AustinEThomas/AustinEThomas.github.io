@@ -148,6 +148,10 @@ function render(project) {
 async function main() {
     try {
         const id = new URLSearchParams(location.search).get("id");
+        if (id === "fanuc-alerting") {
+            location.replace("?id=notification-scheduler");
+            return;
+        }
         if (!id || !/^[a-z0-9-]+$/.test(id)) throw new Error("No valid project selected.");
         const response = await fetch(id + "/project.json");
         if (!response.ok) throw new Error("Project not found.");

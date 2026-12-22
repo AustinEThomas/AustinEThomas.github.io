@@ -2,7 +2,6 @@
   "mtr-extraction",
   "etl-integrations",
   "notification-scheduler",
-  "fanuc-alerting",
   "material-management",
   "streamlit-manager",
   "sales-analytics",
