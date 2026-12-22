@@ -33,7 +33,7 @@
   "contribution": "Designed the replacement material registry and built and deployed the Streamlit interface, automated field suggestions, editable workflows and validation controls.",
   "outcome": "Moved material maintenance into a production application, improving consistency and reviewability of master data used by downstream manufacturing and purchasing processes.",
   "order": 5,
-  "featured": false,
+  "featured": true,
   "status": "Deployed to production",
   "technicalSections": [
     {

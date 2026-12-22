@@ -2,10 +2,10 @@
   "mtr-extraction",
   "etl-integrations",
   "notification-scheduler",
-  "material-management",
-  "streamlit-manager",
   "sales-analytics",
+  "material-management",
   "manufacturing-scheduler",
+  "streamlit-manager",
   "customer-priority",
   "quixcard"
 ]

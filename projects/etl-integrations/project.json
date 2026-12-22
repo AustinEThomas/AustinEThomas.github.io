@@ -13,7 +13,7 @@
     "AWS RDS",
     "Microsoft Teams"
   ],
-  "previewType": "pipeline",
+  "previewType": "image",
   "previewClass": "preview-two",
   "previewLabel": "Workflow overview",
   "pipelineSteps": [
@@ -92,5 +92,16 @@
     "Refresh requirements vary across datasets, so one universal staleness threshold is insufficient.",
     "Retries must recover failed runs without repeating already successful execution slots."
   ],
-  "scopeNote": "Pipeline and integration counts describe established portfolio scope. Daily record volume, exact production schedules and elapsed runtime have not been published."
+  "scopeNote": "Pipeline and integration counts describe established portfolio scope. Daily record volume, exact production schedules and elapsed runtime have not been published.",
+  "image": "projects/etl-integrations/images/etl-architecture.png",
+  "imageAlt": "Manufacturing ETL architecture: REST APIs, Python ingestion and validation, AWS RDS, Power BI and Teams alerts",
+  "images": [
+    {
+      "src": "projects/etl-integrations/images/etl-architecture.png",
+      "title": "Manufacturing data architecture",
+      "alt": "Five-stage data flow from TBE and Paycor REST APIs through scheduled Python ingestion, normalization and validation, AWS RDS MySQL tables, and Power BI and business apps; separate reliability checks and Teams alerts.",
+      "caption": "Scheduled API ingestion feeds Python transformations and relational AWS RDS tables used by reporting and operational applications. Execution and freshness checks, retry handling, and Teams alerts provide visibility into failed or late loads."
+    }
+  ],
+  "screenshotNote": "Conceptual architecture diagram; internal configurations, credentials and business records are omitted."
 }

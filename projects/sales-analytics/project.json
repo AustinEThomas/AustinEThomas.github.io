@@ -30,8 +30,8 @@
   ],
   "contribution": "Developed sales-related integration and reporting datasets, supported Power BI reporting, and investigated booking discrepancies affecting data interpretation.",
   "outcome": "Improved availability of sales data and clarified source-system limitations affecting reporting accuracy.",
-  "order": 7,
-  "featured": false,
+  "order": 4,
+  "featured": true,
   "technicalSections": [
     {
       "title": "Data integration",

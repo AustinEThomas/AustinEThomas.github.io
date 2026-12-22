@@ -31,7 +31,7 @@
   ],
   "contribution": "Built the Windows desktop application, launcher discovery, process lifecycle management, app status refresh, browser navigation and individual log viewing.",
   "outcome": "Reduces routine command-line administration and gives the application operator a single place to manage and troubleshoot approximately ten Streamlit apps.",
-  "order": 6,
+  "order": 7,
   "featured": false,
   "metrics": [
     {

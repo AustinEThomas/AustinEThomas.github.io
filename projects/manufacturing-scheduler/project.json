@@ -45,8 +45,8 @@
   ],
   "contribution": "Developed Python, SQL/RDS and TBE integration workflows, including machine reassignment, operation release, unscheduled resource handling and Streamlit change-log review.",
   "outcome": "Connects schedule outputs with operational systems, reduces manual transfer of scheduling information, and improves traceability when investigating machine assignment changes.",
-  "order": 8,
-  "featured": false,
+  "order": 6,
+  "featured": true,
   "technicalSections": [
     {
       "title": "Schedule ingestion",

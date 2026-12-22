@@ -135,6 +135,7 @@ jobs:
               const featured = ids.filter(id => JSON.parse(fs.readFileSync('projects/' + id + '/project.json', 'utf8')).featured === true);
               const featuredCount = featured.length || Math.min(3, ids.length);
               assert.equal(await page.locator('#featuredProjects .project-card').count(), featuredCount);
+              assert.deepEqual(await page.locator('#featuredProjects a[href*="projects/?id="]').evaluateAll(links => links.map(a => new URL(a.href).searchParams.get('id'))), featured.length ? featured : ids.slice(0, featuredCount));
               assert.equal(await page.locator('#projectsGrid .project-card:visible').count(), featuredCount);
               await inspect('homepage-featured');
               await page.screenshot({path:'qa-screenshots/homepage.png', fullPage:true});
@@ -174,7 +175,7 @@ jobs:
                 await title.waitFor();
                 assert.notEqual(await title.textContent(), 'Project unavailable');
                 await inspect(id);
-                const expectedScreenshots = {'mtr-extraction': 5, 'notification-scheduler': 4, 'material-management': 3, 'streamlit-manager': 1};
+                const expectedScreenshots = {'mtr-extraction': 5, 'etl-integrations': 1, 'notification-scheduler': 4, 'material-management': 3, 'streamlit-manager': 1, 'sales-analytics': 1, 'manufacturing-scheduler': 2};
                 if (id in expectedScreenshots) {
                   assert.ok(await page.locator('.case-cover').isVisible(), 'Missing visual-first cover');
                   const images = page.locator('#caseStudy .case-shot img');

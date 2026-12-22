@@ -1,0 +1,26 @@
+digraph ETL {
+  graph [layout=neato, overlap=true, splines=ortho, bgcolor="#F6F8FC", pad="0.22", outputorder=edgesfirst, dpi=150];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#CBD5E1", penwidth=1.4, fillcolor="white", fontcolor="#172033", fixedsize=true];
+  edge [color="#718096", penwidth=1.8, arrowsize=0.75];
+
+  title [pos="405,440!", width=8.2, height=0.50, shape=plaintext, style="", label=<<FONT POINT-SIZE="24" COLOR="#172033"><B>Manufacturing data architecture</B></FONT>>];
+  subtitle [pos="405,411!", width=8.2, height=0.30, shape=plaintext, style="", label=<<FONT POINT-SIZE="11" COLOR="#64748B">Scheduled API ingestion  /  Relational transformation  /  Reporting &amp; automation</FONT>>];
+
+  src [pos="80,325!", width=1.85, height=1.55, fillcolor="#FFFFFF", color="#BBC7DA", label=<<FONT COLOR="#475569" POINT-SIZE="10"><B>SOURCE SYSTEMS</B></FONT><BR/><BR/><FONT POINT-SIZE="17"><B>REST APIs</B></FONT><BR/><FONT POINT-SIZE="12">TBE • Paycor</FONT><BR/><FONT POINT-SIZE="10" COLOR="#64748B">Operations · Workforce</FONT>>];
+  ingest [pos="244,325!", width=1.85, height=1.55, fillcolor="#EEF2FF", color="#A5B4FC", label=<<FONT COLOR="#4F46E5" POINT-SIZE="10"><B>01  INGEST</B></FONT><BR/><BR/><FONT POINT-SIZE="17"><B>Python ETL</B></FONT><BR/><FONT POINT-SIZE="12">Scheduled jobs</FONT><BR/><FONT POINT-SIZE="10" COLOR="#64748B">REST APIs · JSON</FONT>>];
+  transform [pos="408,325!", width=1.85, height=1.55, fillcolor="#EEF2FF", color="#A5B4FC", label=<<FONT COLOR="#4F46E5" POINT-SIZE="10"><B>02  TRANSFORM</B></FONT><BR/><BR/><FONT POINT-SIZE="17"><B>Data quality</B></FONT><BR/><FONT POINT-SIZE="12">Map · normalize</FONT><BR/><FONT POINT-SIZE="10" COLOR="#64748B">Validate · deduplicate</FONT>>];
+  store [pos="572,325!", width=1.85, height=1.55, fillcolor="#E7F7F4", color="#76C7B7", label=<<FONT COLOR="#087F70" POINT-SIZE="10"><B>03  LOAD</B></FONT><BR/><BR/><FONT POINT-SIZE="17"><B>AWS RDS</B></FONT><BR/><FONT POINT-SIZE="12">MySQL tables</FONT><BR/><FONT POINT-SIZE="10" COLOR="#64748B">Reusable SQL datasets</FONT>>];
+  consume [pos="736,325!", width=1.85, height=1.55, fillcolor="#FFFFFF", color="#BBC7DA", label=<<FONT COLOR="#475569" POINT-SIZE="10"><B>04  CONSUME</B></FONT><BR/><BR/><FONT POINT-SIZE="17"><B>Power BI</B></FONT><BR/><FONT POINT-SIZE="12">Business apps</FONT><BR/><FONT POINT-SIZE="10" COLOR="#64748B">SQL reporting &amp; analysis</FONT>>];
+
+  monitor [pos="408,140!", width=4.25, height=1.05, fillcolor="#FFF7E6", color="#E5C27A", label=<<FONT COLOR="#9A6000" POINT-SIZE="10"><B>RELIABILITY &amp; OBSERVABILITY</B></FONT><BR/><BR/><FONT POINT-SIZE="16"><B>Execution &amp; freshness checks</B></FONT><BR/><FONT POINT-SIZE="11" COLOR="#64748B">Failed-job retries · expected refresh intervals</FONT>>];
+  alert [pos="736,140!", width=1.85, height=1.05, fillcolor="#FFF7E6", color="#E5C27A", label=<<FONT COLOR="#9A6000" POINT-SIZE="10"><B>ALERT DELIVERY</B></FONT><BR/><BR/><FONT POINT-SIZE="16"><B>Teams</B></FONT><BR/><FONT POINT-SIZE="11" COLOR="#64748B">Late / failed loads</FONT>>];
+  legend [pos="405,52!", width=10.3, height=0.40, shape=plaintext, style="", label=<<FONT POINT-SIZE="11" COLOR="#64748B">Solid arrows: data flow   ·   Dashed arrows: reliability signals   ·   Conceptual system overview</FONT>>];
+
+  src:e -> ingest:w;
+  ingest:e -> transform:w;
+  transform:e -> store:w;
+  store:e -> consume:w;
+  ingest:s -> monitor:nw [style=dashed, color="#C58B28"];
+  store:s -> monitor:ne [style=dashed, color="#C58B28"];
+  monitor:e -> alert:w [color="#C58B28"];
+}
