@@ -1,0 +1,37 @@
+{
+  "id": "fanuc-alerting",
+  "type": "AUTOMATION & NOTIFICATIONS",
+  "title": "FANUC Machine Alerting",
+  "description": "SQL-based alerts consume existing FANUC status records in RDS, evaluate downtime and missing-status conditions, and route Teams notifications by shop cell.",
+  "tags": [
+    "Python",
+    "SQL",
+    "MySQL / RDS",
+    "Microsoft Teams",
+    "Automation"
+  ],
+  "previewType": "pipeline",
+  "previewClass": "preview-two",
+  "previewLabel": "Workflow overview",
+  "pipelineSteps": [
+    "Existing RDS",
+    "Alert rules",
+    "Teams"
+  ],
+  "architecture": "Existing FANUC data in RDS supplies the input. A SQL view combines current status, historical modes and downtime records; alert logic evaluates conditions and sends Teams notifications through the notification scheduler.",
+  "problem": "Manufacturing teams need targeted alerts for machines with extended downtime or missing status data.",
+  "solution": "Queries existing machine data, applies downtime and missing-status alert conditions, excludes records with documented downtime reasons, and routes relevant notifications to shop cells.",
+  "features": [
+    "Combines current and historical status information with downtime records",
+    "Evaluates Alarm, Stop and Hold conditions",
+    "Detects machines with no recent status",
+    "Excludes machines with recorded downtime reasons",
+    "Routes alerts across six shop cells",
+    "Includes elapsed time and alarm context in notifications",
+    "Integrated with the notification scheduler"
+  ],
+  "contribution": "Built SQL views, alert conditions and routing logic using existing RDS data. I did not develop the upstream FANUC machine-to-RDS ingestion pipeline.",
+  "outcome": "Helps relevant manufacturing groups identify prolonged downtime and missing status updates. Total machine count and polling frequency are not published.",
+  "order": 4,
+  "featured": false
+}

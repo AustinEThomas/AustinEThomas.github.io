@@ -1,0 +1,35 @@
+{
+  "id": "material-management",
+  "type": "APPLICATION DEVELOPMENT",
+  "title": "Material Management Application",
+  "description": "A production Streamlit application for reviewing, suggesting, validating and maintaining material records in RDS.",
+  "tags": [
+    "Streamlit",
+    "Python",
+    "MySQL / RDS",
+    "SQL",
+    "Data Validation"
+  ],
+  "previewType": "pipeline",
+  "previewClass": "preview-three",
+  "previewLabel": "Workflow overview",
+  "pipelineSteps": [
+    "Records",
+    "Suggest",
+    "Verify"
+  ],
+  "architecture": "A Streamlit/Python interface reads and updates a relational material dataset in MySQL/RDS, applying part-number rules, existing-record suggestions and validation.",
+  "problem": "Material attributes need consistent review and correction before they are relied on by production systems.",
+  "solution": "A dedicated application organizes new, unverified and verified material records and suggests attributes for human review.",
+  "features": [
+    "New, unverified and verified review workflows",
+    "Attribute suggestions using existing records and part-number rules",
+    "Editable grades, types, descriptions and stock-length ranges",
+    "Dimension ambiguity and inconsistent-value validation",
+    "Review and verification controls"
+  ],
+  "contribution": "Built the Streamlit material maintenance interface, suggestion rules and validation workflows.",
+  "outcome": "Moved material maintenance into a production interface with structured review controls.",
+  "order": 5,
+  "featured": false
+}

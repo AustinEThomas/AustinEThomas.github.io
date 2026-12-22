@@ -1,0 +1,37 @@
+{
+  "id": "notification-scheduler",
+  "type": "APPLICATION DEVELOPMENT",
+  "title": "Automated Notification Scheduler",
+  "description": "Configurable Laravel automation platform for scheduled SQL-driven notifications, Teams Adaptive Cards, and HTML email delivery.",
+  "tags": [
+    "Laravel",
+    "PHP",
+    "MySQL / RDS",
+    "SQL",
+    "Microsoft Teams",
+    "Email",
+    "Docker"
+  ],
+  "previewType": "pipeline",
+  "previewClass": "preview-three",
+  "previewLabel": "Workflow overview",
+  "pipelineSteps": [
+    "Query",
+    "Rules",
+    "Deliver"
+  ],
+  "architecture": "Laravel/PHP coordinates schedules and notification execution, stores settings and execution history in MySQL/RDS, and delivers messages through Teams webhooks and email. Docker supports deployment.",
+  "problem": "Standalone notification scripts are difficult to manage as queries, schedules and recipients change.",
+  "solution": "A central application allows users to configure SQL-based notifications and delivery conditions, preview messages, execute manually, and review past runs.",
+  "features": [
+    "Time, interval, weekday and time-zone scheduling",
+    "Result-change, nonempty-result and row-level repeat conditions",
+    "SQL configuration, message templates, previews and manual execution",
+    "Custom Teams Adaptive Cards and HTML emails",
+    "Execution history, retry handling and failure logging"
+  ],
+  "contribution": "Developed the configurable scheduler, notification configuration interface, delivery logic and execution history.",
+  "outcome": "Consolidates independently maintained alerts into a configurable workflow and makes execution results easier to review.",
+  "order": 3,
+  "featured": true
+}

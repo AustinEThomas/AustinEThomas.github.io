@@ -1,0 +1,37 @@
+{
+  "id": "quixcard",
+  "type": "PERSONAL PROJECT",
+  "title": "QuixCard",
+  "description": "A personal full-stack digital greeting-card platform with AI-assisted creation, shareable recipient links and payment integration.",
+  "tags": [
+    "Flask",
+    "SQLAlchemy",
+    "SQLite / PostgreSQL",
+    "OpenAI",
+    "Stripe",
+    "Render"
+  ],
+  "previewType": "pipeline",
+  "previewClass": "preview-three",
+  "previewLabel": "Workflow overview",
+  "pipelineSteps": [
+    "Create",
+    "Preview",
+    "Share"
+  ],
+  "architecture": "Flask and SQLAlchemy power the application, with SQLite/PostgreSQL persistence, OpenAI-assisted generation, Stripe Checkout, QR codes, printable PDFs and Render deployment.",
+  "problem": "Personalized greetings need an approachable creation, preview and sharing experience.",
+  "solution": "A guided card creator supports AI-assisted messages with local fallback, editing, preview, payments and shareable recipient links.",
+  "features": [
+    "Guided creation workflow and card preview",
+    "AI-assisted message generation with local fallback",
+    "Unique recipient links, QR codes and printable PDFs",
+    "Stripe Checkout and email sharing",
+    "CSRF protection, rate limiting and deployment configuration"
+  ],
+  "contribution": "Developed the full-stack card application, data models, AI and payment integrations, and deployment configuration.",
+  "outcome": "Demonstrates end-to-end product development. Gift-card integration and broader production hardening remain in development.",
+  "status": "In development",
+  "order": 10,
+  "featured": false
+}

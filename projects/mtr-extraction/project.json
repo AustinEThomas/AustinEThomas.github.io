@@ -1,0 +1,38 @@
+{
+  "id": "mtr-extraction",
+  "type": "AI & APPLICATION DEVELOPMENT",
+  "title": "AI-Powered MTR Extraction Platform",
+  "description": "An automated document-processing application combining Outlook ingestion, schema-constrained AI extraction, grade-specific validation, and human review.",
+  "tags": [
+    "Laravel",
+    "PHP",
+    "MySQL / RDS",
+    "OpenAI Responses API",
+    "Microsoft Graph",
+    "JSON Schema"
+  ],
+  "previewType": "pipeline",
+  "previewClass": "preview-one",
+  "previewLabel": "Workflow overview",
+  "pipelineSteps": [
+    "Outlook",
+    "Extract",
+    "Validate",
+    "Review"
+  ],
+  "architecture": "Microsoft Graph retrieves PDF attachments from Outlook. The OpenAI Responses API receives the PDFs and configurable extraction instructions and returns structured responses using a strict JSON schema. Laravel and PHP orchestrate processing and the review interface, with MySQL/RDS storing source documents, raw AI responses, processed records, and review status separately.",
+  "problem": "Supplier material testing reports arrive in different formats and need consistent, traceable information before records can be used.",
+  "solution": "A configurable document pipeline classifies PDFs as MTR, non-MTR, or uncertain, extracts structured data, applies grade-specific validation, and sends records requiring attention to a human review queue.",
+  "features": [
+    "Automatic Outlook PDF attachment retrieval and manual uploads",
+    "Configurable AI model, extraction instructions and strict JSON response schema",
+    "Document classification and duplicate detection",
+    "Grade-specific rules, required fields and range validation",
+    "Material profiles, field definitions, value mappings and review settings",
+    "Scheduled processing, reruns, run history and Teams review alerts"
+  ],
+  "contribution": "Developed the Laravel application, extraction integration, configuration and validation workflows, data persistence, scheduling, and human review interface.",
+  "outcome": "Supports repeatable document processing, traceable source-to-output records, and human validation of extracted information. Time savings have not yet been quantified.",
+  "order": 1,
+  "featured": true
+}

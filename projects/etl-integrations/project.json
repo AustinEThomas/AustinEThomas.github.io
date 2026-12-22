@@ -1,0 +1,37 @@
+{
+  "id": "etl-integrations",
+  "type": "DATA ENGINEERING",
+  "title": "Manufacturing ETL & API Integrations",
+  "description": "Python REST API integrations transform operational and financial data into relational reporting tables, with scheduled execution and freshness alerts.",
+  "tags": [
+    "Python",
+    "REST APIs",
+    "SQL",
+    "MySQL / RDS",
+    "ETL",
+    "Microsoft Teams"
+  ],
+  "previewType": "pipeline",
+  "previewClass": "preview-two",
+  "previewLabel": "Workflow overview",
+  "pipelineSteps": [
+    "APIs",
+    "Transform",
+    "RDS"
+  ],
+  "architecture": "Scheduled Python scripts ingest Paycor and TBE REST API responses, transform records into relational MySQL tables on RDS, and support SQL reporting. Monitoring checks dataset-specific freshness and alerts via Teams.",
+  "problem": "Operational and financial data lives in separate systems and updates at different frequencies.",
+  "solution": "Centralized API ingestion and SQL transformations consolidate datasets for reporting and downstream applications. Retry handling and freshness checks highlight missed updates.",
+  "features": [
+    "Paycor and TBE API integrations",
+    "Labor, payroll, general ledger, sales, lost sales, receipts and quoting data",
+    "Relational transformations and SQL reporting tables",
+    "Scheduled processing with retry handling",
+    "Hourly or daily freshness checks depending on dataset",
+    "Teams alerts for missing or failed data"
+  ],
+  "contribution": "Designed and maintained 8+ scheduled Python pipelines, 11+ API integrations and SQL ETL across 20+ tables in 3+ Amazon RDS MySQL databases.",
+  "outcome": "Centralized operational data and improved visibility into missed updates and pipeline failures. Exact daily record volume and processing duration are not published.",
+  "order": 2,
+  "featured": true
+}

@@ -1186,3 +1186,7 @@ body.menu-open .site-header {
 .case-study .case-images { display: grid; gap: 16px; margin: 28px 0; }
 .case-study .case-images img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; }
 @media(max-width:720px) { .hero-stats { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; } .case-study { padding-top: 32px; } }
+
+.case-features { display: grid; gap: 10px; padding-left: 22px; list-style: disc; color: #475467; }
+.case-images figure { margin: 0; }
+.case-images figcaption { margin-top: 8px; }

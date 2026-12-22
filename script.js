@@ -110,9 +110,24 @@ async function loadSiteData() {
         const data = await response.json();
 
         updateSiteStats(data.stats);
-        renderProjects(data.projects);
+        const manifestResponse = await fetch("projects/manifest.json");
+        if (!manifestResponse.ok) throw new Error("Unable to load project index.");
+        const ids = await manifestResponse.json();
+        const results = await Promise.allSettled(ids.filter(id => /^[a-z0-9-]+$/.test(id)).map(async id => {
+            const response = await fetch(`projects/${id}/project.json`);
+            if (!response.ok) throw new Error(`Unable to load ${id}`);
+            const project = await response.json();
+            return {...project, id};
+        }));
+        const projects = results.filter(result => result.status === "fulfilled").map(result => result.value);
+        projects.sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+        renderProjects(projects);
+        if (results.some(result => result.status === "rejected")) {
+            console.warn("Some project metadata could not be loaded.");
+        }
     } catch (error) {
         console.error(error);
+        renderProjects([]);
 
         updateSiteStats([
             {
@@ -219,7 +234,7 @@ function createProjectCard(project) {
                 </div>
 
                 <div class="project-actions">
-                    ${project.id ? `<a class="project-link" href="projects/${encodeURIComponent(project.id)}/">View case study →</a>` : ""}
+                    ${project.id ? `<a class="project-link" href="projects/?id=${encodeURIComponent(project.id)}">View case study →</a>` : ""}
                     
                 </div>
             </div>

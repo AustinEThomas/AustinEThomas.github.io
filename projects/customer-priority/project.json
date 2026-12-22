@@ -1,0 +1,33 @@
+{
+  "type": "BUSINESS INTELLIGENCE",
+  "title": "Customer Priority Data & Reporting",
+  "description": "A Streamlit ingestion and validation workflow for loading customer-priority spreadsheets into RDS, with portfolio reporting examples.",
+  "tags": [
+    "Python",
+    "Streamlit",
+    "pandas",
+    "MySQL / RDS",
+    "SQL"
+  ],
+  "previewType": "image",
+  "previewClass": "preview-one",
+  "image": "projects/customer-priority/customer-priority-dashboard.png",
+  "imageAlt": "Customer Priority Dashboard showing customer priorities, inventory availability, purchase orders, and operational KPIs",
+  "link": "https://github.com/AustinEThomas/customer-priority-dashboard",
+  "linkText": "View Project →",
+  "id": "customer-priority",
+  "architecture": "A Python/Streamlit interface reads spreadsheet records through pandas, validates required columns, standardizes types, deduplicates records using hashes, and loads structured data into RDS.",
+  "problem": "Customer priority spreadsheets require consistent ingestion and validation before they can support centralized reporting.",
+  "solution": "An interface imports supplied customer priority ranks and related quantities into a structured relational table.",
+  "features": [
+    "Spreadsheet upload and required-column checks",
+    "Customer codes, part numbers and supplied priority ranks",
+    "Standardized quantities and data types",
+    "Hash-based duplicate detection",
+    "Centralized customer priority records for downstream reporting"
+  ],
+  "contribution": "Built spreadsheet ingestion, validation, data normalization and deduplication workflows. The application imports supplied priority ranks rather than calculating new priority rankings or inventory requirements.",
+  "outcome": "Centralized supplied priority data for downstream reporting; existing dashboard screenshots illustrate the portfolio reporting concept.",
+  "order": 9,
+  "featured": false
+}

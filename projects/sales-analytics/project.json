@@ -1,0 +1,33 @@
+{
+  "type": "BUSINESS INTELLIGENCE",
+  "title": "Sales Analytics & Reporting",
+  "description": "Business intelligence and supporting data integrations for sales, bookings, lost sales, and operational performance.",
+  "tags": [
+    "Power BI",
+    "SQL",
+    "AWS RDS",
+    "TBE APIs",
+    "Data Modeling"
+  ],
+  "previewType": "image",
+  "previewClass": "preview-one",
+  "image": "projects/sales-analytics/sales-analytics-dashboard.png",
+  "imageAlt": "Sales Analytics Dashboard overview showing sales KPIs, shipment trends, goals, and gross margin",
+  "link": "https://github.com/AustinEThomas/sales-analytics-dashboard",
+  "linkText": "View Project →",
+  "id": "sales-analytics",
+  "architecture": "TBE API data and SQL/RDS reporting datasets support management analytics in Power BI. The existing portfolio dashboard uses fictional sample data.",
+  "problem": "Management reporting requires consistent sales information across orders, bookings and lost sales.",
+  "solution": "Integrated relevant TBE datasets into RDS, investigated discrepancies in bookings reports and supported Power BI management reporting.",
+  "features": [
+    "Sales order, bookings and lost-sales datasets",
+    "Lost-sales reasons, product, order, price and cost data",
+    "Sales-order comments ingestion",
+    "Investigation of different order-date definitions",
+    "Portfolio dashboard demonstrating executive KPIs and interactive trends"
+  ],
+  "contribution": "Developed reporting datasets, integrated sales-related API data, investigated data discrepancies and supported dashboard reporting.",
+  "outcome": "Improved availability and understanding of sales-related reporting data. The portfolio dashboard is an illustrative sample; specific production dashboard metrics and audience are not claimed.",
+  "order": 7,
+  "featured": false
+}

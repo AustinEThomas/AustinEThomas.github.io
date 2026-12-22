@@ -1,0 +1,44 @@
+{
+  "type": "APPLICATION DEVELOPMENT",
+  "title": "Manufacturing Scheduler Tools",
+  "description": "Manufacturing scheduling integration and Streamlit tools for reviewing machine assignments, deployments and scheduling changes.",
+  "tags": [
+    "Python",
+    "SQL / RDS",
+    "Excel",
+    "TBE Integrations",
+    "Streamlit"
+  ],
+  "previewType": "image-gallery",
+  "previewClass": "preview-three",
+  "images": [
+    {
+      "src": "projects/manufacturing-scheduler/scheduler-rules-editor.png",
+      "alt": "Machine Rules Editor used to manage manufacturing scheduling rules",
+      "label": "Machine Rules"
+    },
+    {
+      "src": "projects/manufacturing-scheduler/scheduler-change-log.png",
+      "alt": "Scheduler Change Log used to review and validate scheduling changes",
+      "label": "Change Log"
+    }
+  ],
+  "link": "https://github.com/AustinEThomas/manufacturing-scheduler-tools",
+  "linkText": "View Project →",
+  "id": "manufacturing-scheduler",
+  "architecture": "Python, SQL/RDS, Excel and TBE integrations support scheduler data processing, with Streamlit interfaces for workflow review.",
+  "problem": "Scheduling operations need integrated data and visibility into machine assignments and subsequent changes.",
+  "solution": "Integrated scheduler data with RDS, developed machine-assignment and release workflows, and provided interfaces for reviewing scheduling changes.",
+  "features": [
+    "Scheduler data integration with RDS",
+    "Machine-assignment updates and operation-release workflows",
+    "Unscheduled-machine handling",
+    "Open-demand quantities in scheduler data",
+    "Streamlit reassignment log review",
+    "Machine rule and deployment review tools"
+  ],
+  "contribution": "Developed integration and supporting operational workflows, including Streamlit review tools for machine changes.",
+  "outcome": "Improved visibility into scheduling changes and supports scheduler administration.",
+  "order": 8,
+  "featured": false
+}
