@@ -42,27 +42,32 @@
     {
       "src": "projects/mtr-extraction/images/review-dashboard.png",
       "alt": "Review dashboard — fictionalized demonstration screenshot",
-      "caption": "Search, filter, upload, queue, and review MTR records. Vendor and heat identifiers are fictional."
+      "caption": "Upload supplier PDFs, run queued documents through AI extraction, and use search and review filters to locate records that need attention. The example vendor and heat identifiers are fictional.",
+      "title": "Certificate review dashboard"
     },
     {
       "src": "projects/mtr-extraction/images/run-settings.png",
       "alt": "Pipeline and run settings — fictionalized demonstration screenshot",
-      "caption": "Scheduled processing, run state, execution logs, and download/extraction configurations. Dates are fictional."
-    },
-    {
-      "src": "projects/mtr-extraction/images/alert-settings.png",
-      "alt": "Review alert settings — fictionalized demonstration screenshot",
-      "caption": "Configure Teams review alerts, schedule reminders, and use an illustrative review URL."
+      "caption": "The run settings screen controls scheduled mailbox retrieval and extraction. It surfaces pipeline status, execution logs and manual run controls.",
+      "title": "Configure and run document processing"
     },
     {
       "src": "projects/mtr-extraction/images/material-configuration.png",
       "alt": "Material profile configuration — fictionalized demonstration screenshot",
-      "caption": "Configure material grade recognition, grouped extraction fields, and validation. Example counts and material settings are illustrative."
+      "caption": "Material profiles let administrators control grade recognition and determine which chemical, mechanical and traceability fields are relevant to each material.",
+      "title": "Define material-specific rules"
     },
     {
       "src": "projects/mtr-extraction/images/column-configuration.png",
       "alt": "Extraction field configuration — fictionalized demonstration screenshot",
-      "caption": "Manage field definitions, AI instructions, value mappings, and data validation."
+      "caption": "Field-level settings define AI instructions, value mappings and data validation. This allows extraction behavior to adapt to different certificate layouts and terminology.",
+      "title": "Configure extraction fields"
+    },
+    {
+      "src": "projects/mtr-extraction/images/alert-settings.png",
+      "alt": "Review alert settings — fictionalized demonstration screenshot",
+      "caption": "Configure Microsoft Teams notifications to remind reviewers about records needing verification, with a schedule and link back to the review workflow.",
+      "title": "Route exceptions to reviewers"
     }
   ],
   "image": "projects/mtr-extraction/images/review-dashboard.png",
