@@ -17,12 +17,16 @@
     {
       "src": "projects/manufacturing-scheduler/scheduler-rules-editor.png",
       "alt": "Machine Rules Editor used to manage manufacturing scheduling rules",
-      "label": "Machine Rules"
+      "label": "Machine Rules",
+      "title": "Review machine rules",
+      "caption": "The rules editor provides a view of machine scheduling settings used in operational scheduling workflows."
     },
     {
       "src": "projects/manufacturing-scheduler/scheduler-change-log.png",
       "alt": "Scheduler Change Log used to review and validate scheduling changes",
-      "label": "Change Log"
+      "label": "Change Log",
+      "title": "Inspect scheduling changes",
+      "caption": "The change log gives operators a way to review machine reassignment events and investigate changes made during scheduler processing."
     }
   ],
   "link": "https://github.com/AustinEThomas/manufacturing-scheduler-tools",
