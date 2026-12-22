@@ -107,7 +107,7 @@ jobs:
               }));
               assert.ok(sizes.scroll <= sizes.viewport + 1, label + ': horizontal overflow ' + JSON.stringify(sizes));
               if (mobile) assert.equal(sizes.inner, width, label + ': mobile viewport mismatch');
-              for (const img of await page.locator('img').all()) {
+              for (const img of await page.locator('img:visible').all()) {
                 await img.scrollIntoViewIfNeeded();
                 await img.evaluate(el => el.decode());
                 assert.ok(await img.evaluate(el => el.naturalWidth > 0), label + ': broken image');
@@ -131,8 +131,22 @@ jobs:
               await page.locator('#projectsGrid .project-card').first().waitFor();
               assert.equal(await page.locator('#projectsGrid .project-card').count(), ids.length);
               assert.equal(await page.locator('#projectsGrid a[href*="projects/?id="]').count(), ids.length);
-              await inspect('homepage');
+              assert.deepEqual(await page.locator('main section[id]').evaluateAll(els => els.map(el => el.id)), ['home','projects','experience','skills','about','contact']);
+              const featured = ids.filter(id => JSON.parse(fs.readFileSync('projects/' + id + '/project.json', 'utf8')).featured === true);
+              const featuredCount = featured.length || Math.min(3, ids.length);
+              assert.equal(await page.locator('#featuredProjects .project-card').count(), featuredCount);
+              assert.equal(await page.locator('#projectsGrid .project-card:visible').count(), featuredCount);
+              await inspect('homepage-featured');
               await page.screenshot({path:'qa-screenshots/homepage.png', fullPage:true});
+              if (ids.length > featuredCount) {
+                const more = page.locator('#moreProjects summary');
+                await more.click();
+                assert.equal(await page.locator('#projectsGrid .project-card:visible').count(), ids.length);
+                await inspect('homepage-all-projects');
+                await page.screenshot({path:'qa-screenshots/homepage-all-projects.png', fullPage:true});
+                await more.click();
+                assert.equal(await page.locator('#projectsGrid .project-card:visible').count(), featuredCount);
+              }
             });
             await attempt('navigation', async () => {
               if (mobile) {

@@ -1285,3 +1285,12 @@ section[id] { scroll-margin-top: 76px; }
     line-height: 1.3;
   }
 }
+
+/* Keep featured work prominent while making the complete portfolio accessible. */
+.more-projects { margin-top: 30px; text-align: center; }
+.more-projects > summary { list-style: none; cursor: pointer; }
+.more-projects > summary::-webkit-details-marker { display: none; }
+.more-projects > summary:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
+.more-projects .more-hide, .more-projects[open] .more-show { display: none; }
+.more-projects[open] .more-hide { display: inline; }
+.additional-projects { margin-top: 24px; text-align: left; }

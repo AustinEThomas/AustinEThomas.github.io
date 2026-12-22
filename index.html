@@ -28,7 +28,7 @@
         rel="stylesheet"
     >
 
-    <link rel="stylesheet" href="style.css?v=20261222-visual">
+    <link rel="stylesheet" href="style.css?v=20261222-project-first">
 </head>
 
 <body>
@@ -50,36 +50,17 @@
             </button>
 
             <ul class="nav-links" id="navLinks">
-                <li>
-                    <a href="#home">Home</a>
-                </li>
-                
-                <li>
-                    <a href="#about">About</a>
-                </li>
-
-                <li>
-                    <a href="#skills">Skills</a>
-                </li>
-
-                <li>
-                    <a href="#experience">Experience</a>
-                </li>
-                <li>
-                    <a href="#projects">Projects</a>
-                </li>
-
-                <li>
-                    <a href="#contact" class="nav-contact">
-                        Contact
-                    </a>
-                </li>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact" class="nav-contact">Contact</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <!-- Hero Section -->
         <section class="hero" id="home">
             <div class="hero-background"></div>
 
@@ -142,8 +123,118 @@
                 <div class="hero-stats" id="heroStats"></div>
             </div>
         </section>
-    <!-- About Section -->
-    <section class="section" id="about">
+
+        <section class="section" id="projects">
+            <div class="container">
+                <div class="section-heading-row">
+                    <div>
+                        <p class="section-label">
+                            FEATURED PROJECTS
+                        </p>
+        
+                        <h2>
+                            Data systems, business applications, and personal projects.
+                        </h2>
+                    </div>
+        
+                    <a
+                        href="https://github.com/AustinEThomas"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-link"
+                    >
+                        View GitHub →
+                    </a>
+                </div>
+        
+                <div class="project-list" id="projectsGrid"></div>
+                <p class="portfolio-note">Work project case studies describe my contributions at a high level. Proprietary source code and confidential business data are not included in the new case studies.</p>
+            </div>
+        </section>
+
+        <section class="section" id="experience">
+            <div class="container">
+                <p class="section-label">PROFESSIONAL EXPERIENCE</p>
+                <h2>Experience in manufacturing data and software.</h2>
+                <article class="experience-card">
+                    <div class="experience-header"><div><h3>Data Engineer &amp; Analyst</h3><p>Accurate Manufactured Products Group · Indianapolis, IN</p></div><span>Oct 2022 – Present</span></div>
+                    <ul>
+                        <li>Developed and maintained 8+ scheduled Python ETL pipelines and 11+ API integrations across operational, financial, and workforce systems.</li>
+                        <li>Designed SQL ETL and reporting solutions across 20+ tables in 3+ Amazon RDS MySQL databases.</li>
+                        <li>Built AI-powered MTR extraction and review workflows, Laravel notification scheduling, and internal Python applications.</li>
+                        <li>Developed 6+ Power BI dashboards and 30+ DAX measures for manufacturing analytics.</li>
+                        <li>Implemented data validation, retries, error handling, monitoring, and Teams alerts.</li>
+                        <li>Partner with business users and leadership to evaluate workflows and deliver technical solutions.</li>
+                    </ul>
+                </article>
+                <article class="experience-card">
+                    <div class="experience-header"><div><h3>Inventory Control Assistant</h3><p>Aero Industries · Indianapolis, IN</p></div><span>Jan 2019 – Oct 2022</span></div>
+                    <ul><li>Supported inventory accuracy through material tracking, organization, and product labeling.</li></ul>
+                </article>
+                <article class="experience-card">
+                    <div class="experience-header"><div><h3>Configurator Programmer Intern</h3><p>Aero Industries · Indianapolis, IN</p></div><span>May 2020 – Aug 2020</span></div>
+                    <ul><li>Supported software configurator development, testing, validation, and implementation.</li></ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="section section-dark" id="skills">
+            <div class="container">
+                <p class="section-label">
+                    TECHNICAL SKILLS
+                </p>
+
+                <h2>
+                    Tools I use to build data systems, AI-enabled applications, and analytics solutions.
+                </h2>
+
+                <div class="skills-grid">
+                    <article class="skill-card">
+                        <div class="skill-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 4 14 4 14 0V5M5 12c0 4 14 4 14 0"/></svg></div>
+                        <h3>Data Engineering</h3>
+                        <p>Build scheduled pipelines, integrate business APIs, and transform source data into reporting datasets.</p>
+                        <div class="tag-list"><span>Python</span><span>SQL</span><span>ETL</span><span>REST APIs</span><span>JSON</span></div>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="skill-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17a4 4 0 1 1 .8-7.9A6 6 0 0 1 17 9a4 4 0 1 1 1 8H5Z"/></svg></div>
+                        <h3>Cloud &amp; Databases</h3>
+                        <p>Design database tables, views, and analytics-ready models for integrated reporting.</p>
+                        <div class="tag-list"><span>AWS RDS</span><span>MySQL</span><span>Data Modeling</span><span>SQL</span></div>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="skill-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M12 6a6 6 0 1 0 0 12 6 6 0 1 0 0-12Z"/></svg></div>
+                        <h3>Artificial Intelligence</h3>
+                        <p>Develop AI-enabled document extraction and validation workflows with human review.</p>
+                        <div class="tag-list"><span>AI Integration</span><span>Document Extraction</span><span>Data Validation</span></div>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="skill-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20v-12"/></svg></div>
+                        <h3>Business Intelligence</h3>
+                        <p>Build dashboards and operational KPI reports that support business decisions.</p>
+                        <div class="tag-list"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Excel</span></div>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="skill-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-13-4 14"/></svg></div>
+                        <h3>Application Development</h3>
+                        <p>Develop internal tools and web applications for business operations.</p>
+                        <div class="tag-list"><span>Laravel</span><span>PHP</span><span>Python</span><span>Streamlit</span><span>JavaScript</span><span>HTML / CSS</span></div>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="skill-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h8m2 2v8"/> </svg></div>
+                        <h3>Automation &amp; Reliability</h3>
+                        <p>Maintain scheduled jobs, monitoring, validation, and delivery workflows.</p>
+                        <div class="tag-list"><span>Git / GitHub</span><span>Excel VBA</span><span>Power Automate</span><span>Logging &amp; Monitoring</span><span>Airflow (prototype)</span></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="about">
     
         <!-- Main About Content -->
         <div class="container two-column">
@@ -215,120 +306,6 @@
     
     </section>
 
-        <!-- Skills Section -->
-        <section class="section section-dark" id="skills">
-            <div class="container">
-                <p class="section-label">
-                    TECHNICAL SKILLS
-                </p>
-
-                <h2>
-                    Tools I use to build data systems, AI-enabled applications, and analytics solutions.
-                </h2>
-
-                <div class="skills-grid">
-                    <article class="skill-card">
-                        <div class="skill-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 4 14 4 14 0V5M5 12c0 4 14 4 14 0"/></svg></div>
-                        <h3>Data Engineering</h3>
-                        <p>Build scheduled pipelines, integrate business APIs, and transform source data into reporting datasets.</p>
-                        <div class="tag-list"><span>Python</span><span>SQL</span><span>ETL</span><span>REST APIs</span><span>JSON</span></div>
-                    </article>
-
-                    <article class="skill-card">
-                        <div class="skill-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17a4 4 0 1 1 .8-7.9A6 6 0 0 1 17 9a4 4 0 1 1 1 8H5Z"/></svg></div>
-                        <h3>Cloud &amp; Databases</h3>
-                        <p>Design database tables, views, and analytics-ready models for integrated reporting.</p>
-                        <div class="tag-list"><span>AWS RDS</span><span>MySQL</span><span>Data Modeling</span><span>SQL</span></div>
-                    </article>
-
-                    <article class="skill-card">
-                        <div class="skill-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M12 6a6 6 0 1 0 0 12 6 6 0 1 0 0-12Z"/></svg></div>
-                        <h3>Artificial Intelligence</h3>
-                        <p>Develop AI-enabled document extraction and validation workflows with human review.</p>
-                        <div class="tag-list"><span>AI Integration</span><span>Document Extraction</span><span>Data Validation</span></div>
-                    </article>
-
-                    <article class="skill-card">
-                        <div class="skill-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20v-12"/></svg></div>
-                        <h3>Business Intelligence</h3>
-                        <p>Build dashboards and operational KPI reports that support business decisions.</p>
-                        <div class="tag-list"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Excel</span></div>
-                    </article>
-
-                    <article class="skill-card">
-                        <div class="skill-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-13-4 14"/></svg></div>
-                        <h3>Application Development</h3>
-                        <p>Develop internal tools and web applications for business operations.</p>
-                        <div class="tag-list"><span>Laravel</span><span>PHP</span><span>Python</span><span>Streamlit</span><span>JavaScript</span><span>HTML / CSS</span></div>
-                    </article>
-
-                    <article class="skill-card">
-                        <div class="skill-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h8m2 2v8"/> </svg></div>
-                        <h3>Automation &amp; Reliability</h3>
-                        <p>Maintain scheduled jobs, monitoring, validation, and delivery workflows.</p>
-                        <div class="tag-list"><span>Git / GitHub</span><span>Excel VBA</span><span>Power Automate</span><span>Logging &amp; Monitoring</span><span>Airflow (prototype)</span></div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Professional Experience -->
-        <section class="section" id="experience">
-            <div class="container">
-                <p class="section-label">PROFESSIONAL EXPERIENCE</p>
-                <h2>Experience in manufacturing data and software.</h2>
-                <article class="experience-card">
-                    <div class="experience-header"><div><h3>Data Engineer &amp; Analyst</h3><p>Accurate Manufactured Products Group · Indianapolis, IN</p></div><span>Oct 2022 – Present</span></div>
-                    <ul>
-                        <li>Developed and maintained 8+ scheduled Python ETL pipelines and 11+ API integrations across operational, financial, and workforce systems.</li>
-                        <li>Designed SQL ETL and reporting solutions across 20+ tables in 3+ Amazon RDS MySQL databases.</li>
-                        <li>Built AI-powered MTR extraction and review workflows, Laravel notification scheduling, and internal Python applications.</li>
-                        <li>Developed 6+ Power BI dashboards and 30+ DAX measures for manufacturing analytics.</li>
-                        <li>Implemented data validation, retries, error handling, monitoring, and Teams alerts.</li>
-                        <li>Partner with business users and leadership to evaluate workflows and deliver technical solutions.</li>
-                    </ul>
-                </article>
-                <article class="experience-card">
-                    <div class="experience-header"><div><h3>Inventory Control Assistant</h3><p>Aero Industries · Indianapolis, IN</p></div><span>Jan 2019 – Oct 2022</span></div>
-                    <ul><li>Supported inventory accuracy through material tracking, organization, and product labeling.</li></ul>
-                </article>
-                <article class="experience-card">
-                    <div class="experience-header"><div><h3>Configurator Programmer Intern</h3><p>Aero Industries · Indianapolis, IN</p></div><span>May 2020 – Aug 2020</span></div>
-                    <ul><li>Supported software configurator development, testing, validation, and implementation.</li></ul>
-                </article>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section class="section" id="projects">
-            <div class="container">
-                <div class="section-heading-row">
-                    <div>
-                        <p class="section-label">
-                            SELECTED PROJECTS
-                        </p>
-        
-                        <h2>
-                            Data systems, business applications, and personal projects.
-                        </h2>
-                    </div>
-        
-                    <a
-                        href="https://github.com/AustinEThomas"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="text-link"
-                    >
-                        View GitHub →
-                    </a>
-                </div>
-        
-                <div class="projects-grid" id="projectsGrid"></div>
-                <p class="portfolio-note">Work project case studies describe my contributions at a high level. Proprietary source code and confidential business data are not included in the new case studies.</p>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
         <section class="section contact-section" id="contact">
             <div class="container contact-wrapper">
                 <div>
@@ -411,6 +388,6 @@
         ↑
     </button>
 
-    <script src="script.js?v=20261222-visual"></script>
+    <script src="script.js?v=20261222-project-first"></script>
 </body>
 </html>

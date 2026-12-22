@@ -203,9 +203,26 @@ function renderProjects(projects) {
         return;
     }
 
-    projectsGrid.innerHTML = projects
-        .map((project) => createProjectCard(project))
-        .join("");
+    const featured = projects.filter(project => project.featured === true);
+    const primary = featured.length ? featured : projects.slice(0, 3);
+    const additional = projects.filter(project => !primary.includes(project));
+
+    projectsGrid.innerHTML = `
+        <div class="projects-grid" id="featuredProjects">
+            ${primary.map(createProjectCard).join("")}
+        </div>
+        ${additional.length ? `
+            <details class="more-projects" id="moreProjects">
+                <summary class="button button-secondary">
+                    <span class="more-show">View ${additional.length} more projects</span>
+                    <span class="more-hide">Hide additional projects</span>
+                </summary>
+                <div class="projects-grid additional-projects">
+                    ${additional.map(createProjectCard).join("")}
+                </div>
+            </details>
+        ` : ""}
+    `;
 
     initializeRevealAnimations(projectsGrid);
 }
