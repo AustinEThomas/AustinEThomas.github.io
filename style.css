@@ -1247,3 +1247,41 @@ section[id] { scroll-margin-top: 76px; }
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Compact readable workflow diagrams and touch-friendly screenshot links. */
+.case-shot .image-open {
+  min-height: 44px;
+  padding: 6px 12px;
+  margin-top: 8px;
+}
+@media (max-width: 480px) {
+  .project-preview .pipeline {
+    display: grid;
+    width: 100%;
+    max-width: 290px;
+    grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);
+    gap: 5px;
+  }
+  .project-preview .pipeline div {
+    width: 100%;
+    min-width: 0;
+    padding: 4px 2px;
+    font-size: .72rem;
+    overflow-wrap: normal;
+  }
+  .case-study .case-flow {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);
+    gap: 5px;
+  }
+  .case-study .case-flow:has(strong:nth-of-type(4)) {
+    grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);
+  }
+  .case-study .case-flow strong {
+    min-width: 0;
+    padding: 8px 3px;
+    text-align: center;
+    font-size: .79rem;
+    line-height: 1.3;
+  }
+}
