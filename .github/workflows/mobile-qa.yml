@@ -160,10 +160,11 @@ jobs:
                 await title.waitFor();
                 assert.notEqual(await title.textContent(), 'Project unavailable');
                 await inspect(id);
-                if (['mtr-extraction','notification-scheduler'].includes(id)) {
+                const expectedScreenshots = {'mtr-extraction': 5, 'notification-scheduler': 4, 'material-management': 3, 'streamlit-manager': 1};
+                if (id in expectedScreenshots) {
                   assert.ok(await page.locator('.case-cover').isVisible(), 'Missing visual-first cover');
                   const images = page.locator('#caseStudy .case-shot img');
-                  assert.equal(await images.count(), id === 'mtr-extraction' ? 5 : 4);
+                  assert.equal(await images.count(), expectedScreenshots[id]);
                   for (const link of await page.locator('.case-shot a.image-open').all()) {
                     const href = await link.getAttribute('href');
                     assert.ok(href && (await ctx.request.get(new URL(href, page.url()).href)).ok(), 'Broken full-size image link');

@@ -1,7 +1,7 @@
 {
   "id": "material-management",
   "type": "APPLICATION DEVELOPMENT",
-  "title": "Material Management Application",
+  "title": "Material Review Application",
   "description": "A production Streamlit tool for reviewing, suggesting, validating and maintaining structured material master data.",
   "tags": [
     "Python",
@@ -11,7 +11,7 @@
     "AWS RDS",
     "Data Validation"
   ],
-  "previewType": "pipeline",
+  "previewType": "image",
   "previewClass": "preview-three",
   "previewLabel": "Workflow overview",
   "pipelineSteps": [
@@ -27,7 +27,8 @@
     "Attribute suggestions using existing records and part-number rules",
     "Editable grades, types, descriptions and stock-length ranges",
     "Dimension ambiguity and inconsistent-value validation",
-    "Review and verification controls"
+    "Review and verification controls",
+    "Batch selection, pagination and refresh controls"
   ],
   "contribution": "Designed the replacement material registry and built and deployed the Streamlit interface, automated field suggestions, editable workflows and validation controls.",
   "outcome": "Moved material maintenance into a production application, improving consistency and reviewability of master data used by downstream manufacturing and purchasing processes.",
@@ -46,7 +47,8 @@
       "title": "Review workflows",
       "bullets": [
         "Separate new, unverified and verified records.",
-        "Allow users to edit material grade, type, description and stock-length ranges before verification."
+        "Allow users to edit material grade, type, description and stock-length ranges before verification.",
+        "Use a configurable batch size, select-all controls and pagination for review queues."
       ]
     },
     {
@@ -68,5 +70,28 @@
     "Part identifiers and existing records may not uniquely determine every material attribute.",
     "Measurements can include ranges or cut sections and need review rather than blind inference.",
     "Suggested values must remain editable before verification."
+  ],
+  "image": "projects/material-management/images/material-unverified-demo.png",
+  "imageAlt": "Material Review Application — fictionalized unverified material table",
+  "screenshotNote": "Fictionalized demonstration screenshots. Material identifiers, descriptions, dimensions and record counts are illustrative, not actual business data.",
+  "images": [
+    {
+      "src": "projects/material-management/images/material-new-demo.png",
+      "alt": "New materials — fictionalized demonstration",
+      "title": "New material intake",
+      "caption": "Discover new material records and select batches to add to the review registry."
+    },
+    {
+      "src": "projects/material-management/images/material-unverified-demo.png",
+      "alt": "Unverified materials — fictionalized demonstration",
+      "title": "Review and suggest material attributes",
+      "caption": "Review editable material attributes, generate field suggestions and verify records in batches before saving updates."
+    },
+    {
+      "src": "projects/material-management/images/material-verified-demo.png",
+      "alt": "Verified materials — fictionalized demonstration",
+      "title": "Maintain verified records",
+      "caption": "View verified records and make controlled updates to material details when needed."
+    }
   ]
 }
