@@ -6,7 +6,7 @@ function node(tag, text, className) {
     if (className) element.className = className;
     return element;
 }
-function section(title, value) {
+function section(title, value, parent = container) {
     if (!value || (Array.isArray(value) && !value.length)) return;
     const area = node("section");
     area.append(node("h2", title));
@@ -15,7 +15,7 @@ function section(title, value) {
         value.forEach(item => list.append(node("li", item)));
         area.append(list);
     } else area.append(node("p", value));
-    container.append(area);
+    parent.append(area);
 }
 function metrics(items) {
     if (!Array.isArray(items) || !items.length) return;
@@ -31,6 +31,7 @@ function metrics(items) {
 function implementation(groups) {
     if (!Array.isArray(groups) || !groups.length) return false;
     const area = node("section", "", "case-implementation");
+    area.id = "technical-details";
     area.append(node("h2", "Technical implementation"));
     groups.forEach(group => {
         if (!group.title || !Array.isArray(group.bullets) || !group.bullets.length) return;
@@ -48,6 +49,29 @@ function safeLocalImage(path) {
     if (typeof path !== "string" || !/^projects\/[a-z0-9-]+\/[a-zA-Z0-9_./-]+$/.test(path) || path.split("/").includes("..")) return null;
     return "../" + path;
 }
+function screenshot(image, project, cover = false) {
+    const figure = node("figure", "", "case-shot");
+    const title = image.title || image.label || (cover ? "Application preview" : "Application screenshot");
+    if (!cover) figure.append(node("h3", title));
+    const link = node("a");
+    link.href = safeLocalImage(image.src);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute("aria-label", "Open full-size image: " + title + " (new tab)");
+    const img = node("img");
+    img.src = link.href;
+    img.alt = image.alt || title;
+    img.loading = cover ? "eager" : "lazy";
+    img.decoding = "async";
+    if (cover) img.fetchPriority = "high";
+    link.append(img);
+    const full = node("a", "View full-size image ↗", "image-open");
+    full.href = link.href; full.target = "_blank"; full.rel = "noopener noreferrer";
+    figure.append(link, full);
+    if (cover) figure.append(node("h2", title));
+    if (image.caption) figure.append(node("figcaption", image.caption));
+    return figure;
+}
 function render(project) {
     container.replaceChildren();
     document.title = project.title + " | Austin Thomas";
@@ -59,10 +83,42 @@ function render(project) {
     const tags = node("div", "", "project-tags");
     (project.tags || []).forEach(tag => tags.append(node("span", tag)));
     container.append(tags);
+    const images = Array.isArray(project.images) && project.images.length ? project.images : (project.image ? [{src:project.image, alt:project.imageAlt}] : []);
+    const validImages = images.filter(image => image && safeLocalImage(image.src));
+    if (validImages.length) {
+        const cover = node("section", "", "case-cover");
+        cover.append(screenshot(validImages[0], project, true));
+        if (project.screenshotNote) cover.append(node("p", project.screenshotNote, "case-visual-note"));
+        container.append(cover);
+    }
+    const jump = node("nav", "", "case-jump");
+    jump.setAttribute("aria-label", "Case study sections");
+    const destinations = [["Overview", "overview"]];
+    if (validImages.length > 1) destinations.push(["Visual walkthrough", "walkthrough"]);
+    destinations.push(["Architecture & implementation", "architecture"]);
+    destinations.forEach(([label, id]) => {
+        const link = node("a", label); link.href = "#" + id; jump.append(link);
+    });
+    container.append(jump);
     metrics(project.metrics);
+    const summary = node("div", "", "case-summary");
+    summary.id = "overview";
+    section("My contributions", project.contribution, summary);
+    section("Business impact", project.outcome, summary);
+    if (summary.children.length) container.append(summary);
     section("Business problem", project.problem);
     section("Solution", project.solution);
-    section("Technical architecture", project.architecture);
+    if (validImages.length > 1) {
+        const area = node("section", "", "case-walkthrough");
+        area.id = "walkthrough";
+        area.append(node("h2", "Visual walkthrough"));
+        validImages.slice(1).forEach(image => area.append(screenshot(image, project)));
+        container.append(area);
+    }
+    const architecture = node("section");
+    architecture.id = "architecture";
+    architecture.append(node("h2", "Technical architecture"), node("p", project.architecture || ""));
+    container.append(architecture);
     if (project.pipelineSteps?.length) {
         const flow = node("section");
         flow.append(node("h2", "Workflow overview"));
@@ -73,27 +129,9 @@ function render(project) {
         });
         flow.append(row); container.append(flow);
     }
-    section("My contributions", project.contribution);
     if (!implementation(project.technicalSections)) section("Features", project.features);
     section("Engineering challenges", project.challenges);
-    section("Business impact", project.outcome);
     section("Scope and limitations", project.scopeNote);
-    const images = project.images || (project.image ? [{src:project.image, alt:project.imageAlt}] : []);
-    const validImages = images.filter(image => safeLocalImage(image.src));
-    if (validImages.length) {
-        const area = node("section"); area.append(node("h2", "Portfolio screenshots"), node("p", project.screenshotNote || "Illustrative screenshots using fictional portfolio data."));
-        const gallery = node("div", "", "case-images");
-        validImages.forEach(image => {
-            const img = node("img");
-            img.src = safeLocalImage(image.src);
-            img.alt = image.alt || project.title;
-            img.loading = "lazy";
-            const figure = node("figure"); figure.append(img);
-            if (image.caption) figure.append(node("figcaption", image.caption, "portfolio-note"));
-            gallery.append(figure);
-        });
-        area.append(gallery); container.append(area);
-    }
     if (project.id !== "quixcard") container.append(node("p", "This case study summarizes the work at a high level; it does not include proprietary implementation code or confidential business data.", "portfolio-note"));
     if (project.link) {
         try {
