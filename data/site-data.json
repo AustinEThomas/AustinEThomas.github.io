@@ -89,23 +89,23 @@
       ]
     },
     {
-      "id": "machine-monitoring",
-      "type": "DATA ENGINEERING & MONITORING",
-      "title": "Manufacturing Machine Monitoring",
-      "description": "SQL-based FANUC status and downtime reporting, historical data and notifications for stale machine updates.",
+      "id": "fanuc-alerting",
+      "type": "AUTOMATION & NOTIFICATIONS",
+      "title": "FANUC Machine Alerting",
+      "description": "Automated SQL-based alerts using existing FANUC machine status data in AWS RDS, routed to the relevant manufacturing teams.",
       "tags": [
         "SQL",
         "Python",
-        "MySQL",
-        "Monitoring"
+        "AWS RDS",
+        "Microsoft Teams"
       ],
       "previewType": "pipeline",
       "previewClass": "preview-two",
       "previewLabel": "Workflow overview",
       "pipelineSteps": [
-        "Status",
-        "History",
-        "Alerts"
+        "RDS",
+        "Rules",
+        "Teams"
       ]
     },
     {

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Automated SQL-based alerts using existing FANUC machine status data in AWS RDS, routed to the relevant manufacturing teams.">
+<title>FANUC Machine Alerting | Austin Thomas</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<main class="container case-study">
+<a href="../../index.html#projects" class="text-link">← Back to all projects</a>
+<p class="section-label" style="margin-top:28px">AUTOMATION &amp; NOTIFICATIONS</p>
+<h1>FANUC Machine Alerting</h1>
+<p class="case-intro">Automated SQL-based alerts using existing FANUC machine status data in AWS RDS, routed to the relevant manufacturing teams.</p>
+<div class="project-tags"><span>SQL</span><span>Python</span><span>AWS RDS</span><span>Microsoft Teams</span></div>
+<section><h2>Business problem</h2><p>Manufacturing teams need timely alerts when machine downtime or missing status updates require attention. FANUC machine data is already collected and available in RDS.</p></section>
+<section><h2>Solution</h2><p>The alerting solution queries existing FANUC records in RDS, evaluates alert conditions, and routes relevant notifications to the appropriate teams through Microsoft Teams.</p></section>
+<section><h2>Workflow overview</h2><div class="case-flow"><strong>Existing RDS data</strong><span aria-hidden="true">→</span><strong>Alert rules</strong><span aria-hidden="true">→</span><strong>Teams notifications</strong></div></section>
+<section><h2>My contributions</h2><p>Developed the alert logic for downtime and stale machine status updates, using existing RDS records and routing notifications by shop cell. The upstream machine-to-RDS ingestion pipeline was not part of my work.</p></section>
+<section><h2>Impact</h2><p>Helps the relevant manufacturing teams identify conditions that need investigation without manually checking machine status records.</p></section>
+
+<p class="portfolio-note">This case study summarizes the work at a high level; it does not include proprietary implementation code or confidential business data.</p>
+
+<p style="margin-top:32px"><a href="../../index.html#projects" class="button button-primary">Explore more projects</a></p>
+</main>
+<footer class="site-footer"><div class="container footer-content"><p>© Austin Thomas</p><a href="../../index.html#contact">Contact</a></div></footer>
+</body></html>
