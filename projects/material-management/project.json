@@ -2,12 +2,13 @@
   "id": "material-management",
   "type": "APPLICATION DEVELOPMENT",
   "title": "Material Management Application",
-  "description": "A production Streamlit application for reviewing, suggesting, validating and maintaining material records in RDS.",
+  "description": "A production Streamlit tool for reviewing, suggesting, validating and maintaining structured material master data.",
   "tags": [
-    "Streamlit",
     "Python",
-    "MySQL / RDS",
+    "Streamlit",
     "SQL",
+    "MySQL",
+    "AWS RDS",
     "Data Validation"
   ],
   "previewType": "pipeline",
@@ -18,9 +19,9 @@
     "Suggest",
     "Verify"
   ],
-  "architecture": "A Streamlit/Python interface reads and updates a relational material dataset in MySQL/RDS, applying part-number rules, existing-record suggestions and validation.",
-  "problem": "Material attributes need consistent review and correction before they are relied on by production systems.",
-  "solution": "A dedicated application organizes new, unverified and verified material records and suggests attributes for human review.",
+  "architecture": "A Streamlit application connects to a dedicated MySQL material registry on AWS RDS. It uses existing part information and part-number guidance to suggest attributes, presents records in review workflows, validates dimensions and writes reviewed updates back to the registry.",
+  "problem": "Material records vary in completeness and consistency, and part information may contain ambiguous dimensions or lengths. Maintenance through manual edits makes verification and downstream use harder.",
+  "solution": "I developed a new relational material registry and an editable production interface with automated attribute suggestions, validation and distinct review states.",
   "features": [
     "New, unverified and verified review workflows",
     "Attribute suggestions using existing records and part-number rules",
@@ -28,8 +29,44 @@
     "Dimension ambiguity and inconsistent-value validation",
     "Review and verification controls"
   ],
-  "contribution": "Built the Streamlit material maintenance interface, suggestion rules and validation workflows.",
-  "outcome": "Moved material maintenance into a production interface with structured review controls.",
+  "contribution": "Designed the replacement material registry and built and deployed the Streamlit interface, automated field suggestions, editable workflows and validation controls.",
+  "outcome": "Moved material maintenance into a production application, improving consistency and reviewability of master data used by downstream manufacturing and purchasing processes.",
   "order": 5,
-  "featured": false
+  "featured": false,
+  "status": "Deployed to production",
+  "technicalSections": [
+    {
+      "title": "Structured material registry",
+      "bullets": [
+        "Organize material information around grades, profiles and combinations.",
+        "Support creation and updates through the application and transition the replacement registry into production."
+      ]
+    },
+    {
+      "title": "Review workflows",
+      "bullets": [
+        "Separate new, unverified and verified records.",
+        "Allow users to edit material grade, type, description and stock-length ranges before verification."
+      ]
+    },
+    {
+      "title": "Automated attribute suggestions",
+      "bullets": [
+        "Populate candidate attributes from existing records and part-number guidance.",
+        "Handle explicit stock lengths, random-length ranges and cut sections."
+      ]
+    },
+    {
+      "title": "Validation and production maintenance",
+      "bullets": [
+        "Flag ambiguous or unusually large dimensions and inconsistent material values for review.",
+        "Use structured review controls to compare suggested information with part guidance and save verified updates."
+      ]
+    }
+  ],
+  "challenges": [
+    "Part identifiers and existing records may not uniquely determine every material attribute.",
+    "Measurements can include ranges or cut sections and need review rather than blind inference.",
+    "Suggested values must remain editable before verification."
+  ]
 }

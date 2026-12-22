@@ -1,12 +1,14 @@
 {
   "type": "APPLICATION DEVELOPMENT",
-  "title": "Manufacturing Scheduler Tools",
-  "description": "Manufacturing scheduling integration and Streamlit tools for reviewing machine assignments, deployments and scheduling changes.",
+  "title": "Manufacturing Scheduler Integration",
+  "description": "Connects scheduler output with RDS and TBE, supporting machine assignment updates, operation release and review of scheduling changes.",
   "tags": [
     "Python",
-    "SQL / RDS",
+    "SQL",
+    "MySQL",
+    "AWS RDS",
     "Excel",
-    "TBE Integrations",
+    "TBE APIs",
     "Streamlit"
   ],
   "previewType": "image-gallery",
@@ -26,9 +28,9 @@
   "link": "https://github.com/AustinEThomas/manufacturing-scheduler-tools",
   "linkText": "View Project →",
   "id": "manufacturing-scheduler",
-  "architecture": "Python, SQL/RDS, Excel and TBE integrations support scheduler data processing, with Streamlit interfaces for workflow review.",
-  "problem": "Scheduling operations need integrated data and visibility into machine assignments and subsequent changes.",
-  "solution": "Integrated scheduler data with RDS, developed machine-assignment and release workflows, and provided interfaces for reviewing scheduling changes.",
+  "architecture": "Python processes Excel scheduling outputs and integrates operation, machine and open-demand data with MySQL/RDS. TBE API functions update machine assignments and release selected operations. Change records feed Streamlit tools used for reviewing scheduler-driven events.",
+  "problem": "Scheduling output needs to be transferred reliably to operational systems while preserving enough context to investigate changes to machine assignments and operations.",
+  "solution": "I connected scheduler output to RDS and TBE operations, implemented assignment and release workflows, and built a Streamlit review interface for scheduler-driven changes.",
   "features": [
     "Scheduler data integration with RDS",
     "Machine-assignment updates and operation-release workflows",
@@ -37,8 +39,37 @@
     "Streamlit reassignment log review",
     "Machine rule and deployment review tools"
   ],
-  "contribution": "Developed integration and supporting operational workflows, including Streamlit review tools for machine changes.",
-  "outcome": "Improved visibility into scheduling changes and supports scheduler administration.",
+  "contribution": "Developed Python, SQL/RDS and TBE integration workflows, including machine reassignment, operation release, unscheduled resource handling and Streamlit change-log review.",
+  "outcome": "Connects schedule outputs with operational systems, reduces manual transfer of scheduling information, and improves traceability when investigating machine assignment changes.",
   "order": 8,
-  "featured": false
+  "featured": false,
+  "technicalSections": [
+    {
+      "title": "Schedule ingestion",
+      "bullets": [
+        "Read Excel scheduling outputs and process operation and machine-assignment information.",
+        "Integrate schedule data and logic into RDS and include open-demand quantities."
+      ]
+    },
+    {
+      "title": "Machine and operation integration",
+      "bullets": [
+        "Update selected machine or resource assignments through TBE API functions.",
+        "Handle unscheduled machine cases and use production and operation identifiers to select relevant records.",
+        "Support operation release through TBE APIs and record changes for later review."
+      ]
+    },
+    {
+      "title": "Scheduling change visibility",
+      "bullets": [
+        "Provide a Streamlit interface to review machine reassignment events and deployment changes.",
+        "Expose relevant scheduler-driven changes to help investigate operational issues."
+      ]
+    }
+  ],
+  "challenges": [
+    "Scheduling output and ERP records need consistent operation identifiers.",
+    "Unscheduled resources require handling rather than applying all assignments blindly.",
+    "Recording changes supports follow-up when assignments produce unexpected results."
+  ]
 }

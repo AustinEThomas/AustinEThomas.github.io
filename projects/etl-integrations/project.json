@@ -2,13 +2,15 @@
   "id": "etl-integrations",
   "type": "DATA ENGINEERING",
   "title": "Manufacturing ETL & API Integrations",
-  "description": "Python REST API integrations transform operational and financial data into relational reporting tables, with scheduled execution and freshness alerts.",
+  "description": "Python-based integrations bring workforce, operations, inventory, sales and finance data into AWS RDS for reporting and automation.",
   "tags": [
     "Python",
     "REST APIs",
     "SQL",
-    "MySQL / RDS",
-    "ETL",
+    "pandas",
+    "JSON",
+    "MySQL",
+    "AWS RDS",
     "Microsoft Teams"
   ],
   "previewType": "pipeline",
@@ -19,9 +21,9 @@
     "Transform",
     "RDS"
   ],
-  "architecture": "Scheduled Python scripts ingest Paycor and TBE REST API responses, transform records into relational MySQL tables on RDS, and support SQL reporting. Monitoring checks dataset-specific freshness and alerts via Teams.",
-  "problem": "Operational and financial data lives in separate systems and updates at different frequencies.",
-  "solution": "Centralized API ingestion and SQL transformations consolidate datasets for reporting and downstream applications. Retry handling and freshness checks highlight missed updates.",
+  "architecture": "Scheduled Python scripts authenticate to TBE and Paycor REST APIs, retrieve JSON responses and transform them into structured datasets. SQL and MySQL/RDS store the resulting relational records. Reports and operational applications read these tables; freshness checks evaluate expected update intervals and send Teams notifications when loads are late or fail.",
+  "problem": "Business teams rely on several source systems with different schemas and refresh needs. Isolated exports make reporting inconsistent and missed updates difficult to identify.",
+  "solution": "I built and maintained scheduled API-to-database workflows, normalized source data into relational reporting tables, and added retry and freshness monitoring to make data more reliable for downstream applications.",
   "features": [
     "Paycor and TBE API integrations",
     "Labor, payroll, general ledger, sales, lost sales, receipts and quoting data",
@@ -30,8 +32,65 @@
     "Hourly or daily freshness checks depending on dataset",
     "Teams alerts for missing or failed data"
   ],
-  "contribution": "Designed and maintained 8+ scheduled Python pipelines, 11+ API integrations and SQL ETL across 20+ tables in 3+ Amazon RDS MySQL databases.",
-  "outcome": "Centralized operational data and improved visibility into missed updates and pipeline failures. Exact daily record volume and processing duration are not published.",
+  "contribution": "Developed and maintained 8+ scheduled Python pipelines and 11+ API integrations, designed SQL ETL across 20+ tables in 3+ RDS MySQL databases, and implemented retry handling, execution tracking, and data-freshness alerts.",
+  "outcome": "Centralized operational and financial datasets, reduced dependence on disconnected exports, and made failed or delayed data loads easier to identify across departments.",
   "order": 2,
-  "featured": true
+  "featured": true,
+  "metrics": [
+    {
+      "value": "8+",
+      "label": "Scheduled Python pipelines"
+    },
+    {
+      "value": "11+",
+      "label": "API integrations"
+    },
+    {
+      "value": "20+",
+      "label": "Reporting tables"
+    },
+    {
+      "value": "3+",
+      "label": "RDS MySQL databases"
+    }
+  ],
+  "technicalSections": [
+    {
+      "title": "Source-system ingestion",
+      "bullets": [
+        "Integrate TBE and Paycor REST APIs with authenticated requests.",
+        "Retrieve workforce and timecards, labor and resources, payroll and general ledger, sales orders and lost sales, production orders and receipts, quoting, inventory and purchasing datasets."
+      ]
+    },
+    {
+      "title": "Transformation and loading",
+      "bullets": [
+        "Map source fields to relational database columns and standardize names and data types.",
+        "Handle missing values and duplicates where supported by the individual integration.",
+        "Load reusable reporting tables into AWS RDS and schedule recurring updates."
+      ]
+    },
+    {
+      "title": "Reliability and execution controls",
+      "bullets": [
+        "Track successful execution slots so completed jobs do not repeat unnecessarily.",
+        "Allow failed jobs to retry rather than treating failed attempts as completed runs.",
+        "Use data freshness policies appropriate to hourly, daily and interval-based datasets."
+      ]
+    },
+    {
+      "title": "Visibility and downstream use",
+      "bullets": [
+        "Check expected refresh windows, execution results and error messages.",
+        "Route configurable missing-data and failure alerts through Microsoft Teams.",
+        "Supply centralized datasets to Power BI dashboards, SQL analysis and internal applications."
+      ]
+    }
+  ],
+  "challenges": [
+    "Each API exposes different fields and data types; source-to-target mappings need to preserve meaning.",
+    "Refresh requirements vary across datasets, so one universal staleness threshold is insufficient.",
+    "Retries must recover failed runs without repeating already successful execution slots."
+  ],
+  "scopeNote": "Pipeline and integration counts describe established portfolio scope. Daily record volume, exact production schedules and elapsed runtime have not been published."
 }

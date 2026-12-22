@@ -2,14 +2,17 @@
   "id": "mtr-extraction",
   "type": "AI & APPLICATION DEVELOPMENT",
   "title": "AI-Powered MTR Extraction Platform",
-  "description": "An automated document-processing application combining Outlook ingestion, schema-constrained AI extraction, grade-specific validation, and human review.",
+  "description": "A configurable AI-powered document pipeline for collecting supplier certificates, extracting structured material test results, validating records, and routing exceptions to human review.",
   "tags": [
     "Laravel",
     "PHP",
-    "MySQL / RDS",
+    "Python",
     "OpenAI Responses API",
     "Microsoft Graph",
-    "JSON Schema"
+    "JSON Schema",
+    "MySQL",
+    "AWS RDS",
+    "JavaScript"
   ],
   "previewType": "image",
   "previewClass": "preview-one",
@@ -20,9 +23,9 @@
     "Validate",
     "Review"
   ],
-  "architecture": "Microsoft Graph retrieves PDF attachments from Outlook. The OpenAI Responses API receives the PDFs and configurable extraction instructions and returns structured responses using a strict JSON schema. Laravel and PHP orchestrate processing and the review interface, with MySQL/RDS storing source documents, raw AI responses, processed records, and review status separately.",
-  "problem": "Supplier material testing reports arrive in different formats and need consistent, traceable information before records can be used.",
-  "solution": "A configurable document pipeline classifies PDFs as MTR, non-MTR, or uncertain, extracts structured data, applies grade-specific validation, and sends records requiring attention to a human review queue.",
+  "architecture": "Microsoft Graph retrieves PDF attachments from Outlook using saved checkpoints or date-based retrieval. The OpenAI Responses API receives each document with configurable instructions and a strict JSON schema. Laravel/PHP orchestrates the workflow and review interface; MySQL on AWS RDS stores document metadata, raw AI responses, processed records and review state separately. Python experience from the earlier extraction workflow informed the migration into Laravel.",
+  "problem": "Material testing reports arrive as supplier PDFs with inconsistent layouts, terminology and test information. Manual transcription is repetitive, and material grades have different requirements that make a single fixed extraction or validation rule insufficient.",
+  "solution": "I developed a configurable processing application that combines automated email intake, schema-constrained AI extraction, material-aware validation, database storage, scheduling and a human review interface. It distinguishes extracted information from standardized records and keeps the source document available for traceability.",
   "features": [
     "Automatic Outlook PDF attachment retrieval and manual uploads",
     "Configurable AI model, extraction instructions and strict JSON response schema",
@@ -31,8 +34,8 @@
     "Material profiles, field definitions, value mappings and review settings",
     "Scheduled processing, reruns, run history and Teams review alerts"
   ],
-  "contribution": "Developed the Laravel application, extraction integration, configuration and validation workflows, data persistence, scheduling, and human review interface.",
-  "outcome": "Supports repeatable document processing, traceable source-to-output records, and human validation of extracted information. Time savings have not yet been quantified.",
+  "contribution": "Developed and migrated the extraction workflow into a centralized Laravel application, including Graph and OpenAI integration, structured extraction schemas, configurable validation, persistence, queue processing, review interfaces, scheduling and notifications.",
+  "outcome": "The workflow reduces the need to transcribe every certificate manually, standardizes data, and allows QC personnel to focus on records needing attention. The separation of raw responses, source data and review state improves traceability.",
   "order": 1,
   "featured": true,
   "images": [
@@ -63,5 +66,45 @@
     }
   ],
   "image": "projects/mtr-extraction/images/review-dashboard.png",
-  "imageAlt": "Review dashboard — fictionalized demonstration screenshot"
+  "imageAlt": "Review dashboard — fictionalized demonstration screenshot",
+  "technicalSections": [
+    {
+      "title": "Document intake and orchestration",
+      "bullets": [
+        "Retrieve Outlook PDF attachments incrementally, by date or through a full-mailbox run; also accept manual uploads.",
+        "Track previously processed documents to reduce duplicate processing; support queued, scheduled and manual runs."
+      ]
+    },
+    {
+      "title": "AI extraction and classification",
+      "bullets": [
+        "Classify documents as material testing reports, unrelated documents or uncertain records.",
+        "Extract certificate identifiers, grades, heats, chemical composition and mechanical test results with configurable prompts and a strict JSON response schema.",
+        "Associate extracted values with evidence and confidence information where available; support configurable AI model selection."
+      ]
+    },
+    {
+      "title": "Material-aware validation and normalization",
+      "bullets": [
+        "Apply grade-specific required fields, accepted values, data types and ranges to extracted records.",
+        "Keep raw values distinct from standardized values; flag missing, inconsistent or ambiguous information.",
+        "Support editable material profiles, extraction fields, value mappings, and validation rules in the application."
+      ]
+    },
+    {
+      "title": "Review, persistence and notification",
+      "bullets": [
+        "Store source-document information, raw responses, processed values and review state separately.",
+        "Provide review decisions, processing status, reruns and validation of existing records.",
+        "Schedule Microsoft Teams notifications for records requiring attention."
+      ]
+    }
+  ],
+  "challenges": [
+    "Variable PDF layouts and supplier terminology require configurable extraction and normalization rather than a fixed template.",
+    "Different grades require different chemical and mechanical validation rules; some PDFs may contain multiple certificates or heats.",
+    "AI output may be incomplete or inconsistent, so validation and human review are essential.",
+    "Document tracking and review state make reprocessing more traceable."
+  ],
+  "scopeNote": "Processing and screening activity does not establish extraction accuracy. Validated accuracy, review time saved and total throughput have not been published; screenshots are fictionalized demonstrations."
 }

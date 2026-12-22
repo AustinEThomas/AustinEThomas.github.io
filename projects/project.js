@@ -17,6 +17,33 @@ function section(title, value) {
     } else area.append(node("p", value));
     container.append(area);
 }
+function metrics(items) {
+    if (!Array.isArray(items) || !items.length) return;
+    const row = node("div", "", "case-metrics");
+    items.forEach(item => {
+        if (!item.value || !item.label) return;
+        const card = node("div", "", "case-metric");
+        card.append(node("strong", item.value), node("span", item.label));
+        row.append(card);
+    });
+    if (row.children.length) container.append(row);
+}
+function implementation(groups) {
+    if (!Array.isArray(groups) || !groups.length) return false;
+    const area = node("section", "", "case-implementation");
+    area.append(node("h2", "Technical implementation"));
+    groups.forEach(group => {
+        if (!group.title || !Array.isArray(group.bullets) || !group.bullets.length) return;
+        const card = node("div", "", "case-implementation-group");
+        card.append(node("h3", group.title));
+        const list = node("ul", "", "case-features");
+        group.bullets.forEach(item => list.append(node("li", item)));
+        card.append(list);
+        area.append(card);
+    });
+    container.append(area);
+    return true;
+}
 function safeLocalImage(path) {
     if (typeof path !== "string" || !/^projects\/[a-z0-9-]+\/[a-zA-Z0-9_./-]+$/.test(path) || path.split("/").includes("..")) return null;
     return "../" + path;
@@ -32,6 +59,7 @@ function render(project) {
     const tags = node("div", "", "project-tags");
     (project.tags || []).forEach(tag => tags.append(node("span", tag)));
     container.append(tags);
+    metrics(project.metrics);
     section("Business problem", project.problem);
     section("Solution", project.solution);
     section("Technical architecture", project.architecture);
@@ -45,13 +73,15 @@ function render(project) {
         });
         flow.append(row); container.append(flow);
     }
-    section("Features", project.features);
     section("My contributions", project.contribution);
-    section("Impact", project.outcome);
+    if (!implementation(project.technicalSections)) section("Features", project.features);
+    section("Engineering challenges", project.challenges);
+    section("Business impact", project.outcome);
+    section("Scope and limitations", project.scopeNote);
     const images = project.images || (project.image ? [{src:project.image, alt:project.imageAlt}] : []);
     const validImages = images.filter(image => safeLocalImage(image.src));
     if (validImages.length) {
-        const area = node("section"); area.append(node("h2", "Portfolio screenshots"), node("p", "Illustrative screenshots using fictional portfolio data."));
+        const area = node("section"); area.append(node("h2", "Portfolio screenshots"), node("p", project.screenshotNote || "Illustrative screenshots using fictional portfolio data."));
         const gallery = node("div", "", "case-images");
         validImages.forEach(image => {
             const img = node("img");

@@ -2,10 +2,11 @@
   "id": "streamlit-manager",
   "type": "APPLICATION DEVELOPMENT",
   "title": "Streamlit App Manager",
-  "description": "Windows desktop application for discovering, managing and troubleshooting approximately ten Streamlit applications.",
+  "description": "A Python desktop application that centralizes process control, status and troubleshooting for Streamlit applications on a Windows server.",
   "tags": [
     "Python",
-    "Windows GUI",
+    "Tkinter / ttk",
+    "Windows",
     "Streamlit",
     "Process Management"
   ],
@@ -17,9 +18,9 @@
     "Control",
     "Logs"
   ],
-  "architecture": "A Python desktop GUI discovers Streamlit applications, tracks their processes, manages process trees during shutdown, and displays individual application logs.",
-  "problem": "Operating many internal Streamlit applications individually complicates routine server administration.",
-  "solution": "A single Windows desktop application centralizes discovery, lifecycle controls and troubleshooting.",
+  "architecture": "A Python Tkinter/ttk desktop GUI discovers configured Streamlit launchers, loads application settings and tracks process state. Start and restart actions launch the configured app; stop operations handle associated process trees. A status view and per-app logs support troubleshooting.",
+  "problem": "Managing multiple server-hosted Streamlit apps through separate command-line sessions makes routine operations and startup troubleshooting unnecessarily manual.",
+  "solution": "I built a desktop application that discovers available launcher files, tracks each application's state and provides individual controls and logs.",
   "features": [
     "Automatic application discovery and running status",
     "Start, stop and restart controls",
@@ -27,8 +28,47 @@
     "Per-application logs",
     "Process tracking and process-tree shutdown"
   ],
-  "contribution": "Built the desktop application and its lifecycle-management and logging functionality.",
-  "outcome": "Provides centralized management for approximately ten Streamlit applications on the Python server.",
+  "contribution": "Built the Windows desktop application, launcher discovery, process lifecycle management, app status refresh, browser navigation and individual log viewing.",
+  "outcome": "Reduces routine command-line administration and gives the application operator a single place to manage and troubleshoot approximately ten Streamlit apps.",
   "order": 6,
-  "featured": false
+  "featured": false,
+  "metrics": [
+    {
+      "value": "~10",
+      "label": "Streamlit applications managed"
+    }
+  ],
+  "technicalSections": [
+    {
+      "title": "Discovery and configuration",
+      "bullets": [
+        "Discover applications from their launcher files, load configuration and maintain application management state."
+      ]
+    },
+    {
+      "title": "Process lifecycle",
+      "bullets": [
+        "Provide start, stop and restart controls for individual applications.",
+        "Track running processes and handle related process trees during shutdown."
+      ]
+    },
+    {
+      "title": "Status and troubleshooting",
+      "bullets": [
+        "Refresh process information and display application running status.",
+        "Provide individual logs to investigate startup failures and application behavior."
+      ]
+    },
+    {
+      "title": "Productivity and navigation",
+      "bullets": [
+        "Open a selected application in a browser from the manager.",
+        "Centralize controls for approximately ten applications."
+      ]
+    }
+  ],
+  "challenges": [
+    "Stopping a parent process may leave related child processes running; process-tree handling helps address this.",
+    "An app can fail during startup, so status and log visibility are important."
+  ]
 }

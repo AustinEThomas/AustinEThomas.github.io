@@ -1,13 +1,15 @@
 {
   "type": "BUSINESS INTELLIGENCE",
-  "title": "Customer Priority Data & Reporting",
-  "description": "A Streamlit ingestion and validation workflow for loading customer-priority spreadsheets into RDS, with portfolio reporting examples.",
+  "title": "Customer Priority Data Loader",
+  "description": "A Streamlit application that validates customer-priority spreadsheets, normalizes their records and loads deduplicated data into RDS.",
   "tags": [
     "Python",
     "Streamlit",
     "pandas",
-    "MySQL / RDS",
-    "SQL"
+    "Excel",
+    "MySQL",
+    "AWS RDS",
+    "SHA-256"
   ],
   "previewType": "image",
   "previewClass": "preview-one",
@@ -16,9 +18,9 @@
   "link": "https://github.com/AustinEThomas/customer-priority-dashboard",
   "linkText": "View Project →",
   "id": "customer-priority",
-  "architecture": "A Python/Streamlit interface reads spreadsheet records through pandas, validates required columns, standardizes types, deduplicates records using hashes, and loads structured data into RDS.",
-  "problem": "Customer priority spreadsheets require consistent ingestion and validation before they can support centralized reporting.",
-  "solution": "An interface imports supplied customer priority ranks and related quantities into a structured relational table.",
+  "architecture": "The Streamlit interface accepts an Excel spreadsheet and customer identifier. pandas validates required columns, normalizes text, converts numeric values, filters invalid rows where appropriate and generates SHA-256 record hashes for deduplication. Structured records are loaded into MySQL/RDS for downstream reporting.",
+  "problem": "Customer-priority spreadsheets can contain missing columns, inconsistent values or duplicate rows. Loading them manually risks inconsistent data in downstream reporting.",
+  "solution": "I built a spreadsheet import and validation workflow that standardizes incoming customer-priority records, fingerprints them to identify duplicates and stores them in a centralized database.",
   "features": [
     "Spreadsheet upload and required-column checks",
     "Customer codes, part numbers and supplied priority ranks",
@@ -26,8 +28,37 @@
     "Hash-based duplicate detection",
     "Centralized customer priority records for downstream reporting"
   ],
-  "contribution": "Built spreadsheet ingestion, validation, data normalization and deduplication workflows. The application imports supplied priority ranks rather than calculating new priority rankings or inventory requirements.",
-  "outcome": "Centralized supplied priority data for downstream reporting; existing dashboard screenshots illustrate the portfolio reporting concept.",
+  "contribution": "Built the Streamlit import interface, pandas normalization and validation, SHA-256 record hashing, deduplication and RDS loading workflow.",
+  "outcome": "Reduces manual spreadsheet processing, improves consistency of customer-priority records and supports reusable downstream reporting.",
   "order": 9,
-  "featured": false
+  "featured": false,
+  "technicalSections": [
+    {
+      "title": "Workbook intake and validation",
+      "bullets": [
+        "Accept a customer-priority workbook and customer identifier.",
+        "Check required columns before importing and identify incomplete or invalid records where appropriate."
+      ]
+    },
+    {
+      "title": "Normalization and supported data",
+      "bullets": [
+        "Standardize whitespace, numeric fields and data types.",
+        "Process customer code, supplied priority rank, part number, unit of measure, description, on-order and stockout quantities."
+      ]
+    },
+    {
+      "title": "Deduplication and persistence",
+      "bullets": [
+        "Generate SHA-256 hashes to identify repeated records and remove duplicates.",
+        "Load validated rows into a centralized RDS dataset for reporting and manufacturing analysis."
+      ]
+    }
+  ],
+  "challenges": [
+    "Spreadsheet columns and values may be inconsistent between imports.",
+    "Duplicate data can distort downstream reporting, making stable row fingerprints useful.",
+    "Priority rankings and inventory-related quantities originate in the input spreadsheet; the loader must preserve them rather than invent new values."
+  ],
+  "scopeNote": "The loader imports supplied priority ranks and quantities; it does not independently calculate customer ranking or inventory requirements. The existing illustrative dashboard screenshot demonstrates downstream reporting."
 }

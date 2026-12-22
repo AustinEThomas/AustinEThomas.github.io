@@ -2,13 +2,16 @@
   "id": "quixcard",
   "type": "PERSONAL PROJECT",
   "title": "QuixCard",
-  "description": "A personal full-stack digital greeting-card platform with AI-assisted creation, shareable recipient links and payment integration.",
+  "description": "A personal full-stack digital greeting-card application featuring AI-assisted personalization, shareable recipient pages, QR codes, PDF generation and payment integration.",
   "tags": [
+    "Python",
     "Flask",
     "SQLAlchemy",
     "SQLite / PostgreSQL",
     "OpenAI",
     "Stripe",
+    "QR Codes",
+    "ReportLab",
     "Render"
   ],
   "previewType": "pipeline",
@@ -19,9 +22,9 @@
     "Preview",
     "Share"
   ],
-  "architecture": "Flask and SQLAlchemy power the application, with SQLite/PostgreSQL persistence, OpenAI-assisted generation, Stripe Checkout, QR codes, printable PDFs and Render deployment.",
-  "problem": "Personalized greetings need an approachable creation, preview and sharing experience.",
-  "solution": "A guided card creator supports AI-assisted messages with local fallback, editing, preview, payments and shareable recipient links.",
+  "architecture": "A Flask backend separates card creation, recipient routes, SQLAlchemy models, AI message generation, checkout, email sharing and PDF generation. It supports SQLite in local development and PostgreSQL configuration for deployment. Render configuration and Gunicorn support hosting.",
+  "problem": "Personalized digital greetings need an accessible creation experience, a private creator workflow and an easy way for recipients to open and read a card.",
+  "solution": "I developed a guided greeting-card creator with editable AI-assisted content, preview and recipient-sharing workflows, payment checkout and printable output.",
   "features": [
     "Guided creation workflow and card preview",
     "AI-assisted message generation with local fallback",
@@ -29,9 +32,47 @@
     "Stripe Checkout and email sharing",
     "CSRF protection, rate limiting and deployment configuration"
   ],
-  "contribution": "Developed the full-stack card application, data models, AI and payment integrations, and deployment configuration.",
-  "outcome": "Demonstrates end-to-end product development. Gift-card integration and broader production hardening remain in development.",
-  "status": "In development",
+  "contribution": "Built the full-stack creator and recipient experience, data models, AI and fallback workflows, QR and PDF generation, email sharing, payment integration, deployment configuration and foundational protections.",
+  "outcome": "Demonstrates end-to-end product development, AI integration, database design, delivery and payment workflows.",
+  "status": "Personal project · MVP in development",
   "order": 10,
-  "featured": false
+  "featured": false,
+  "technicalSections": [
+    {
+      "title": "Creator workflow and AI",
+      "bullets": [
+        "Collect recipient and occasion details, generate suggested greetings with OpenAI and let creators edit the greeting and personal note.",
+        "Provide local message-generation fallback when the AI service is unavailable.",
+        "Support previews and personalized card creation."
+      ]
+    },
+    {
+      "title": "Recipient experience and sharing",
+      "bullets": [
+        "Generate unique recipient URLs and QR codes; support copying or sharing the link and email delivery.",
+        "Provide downloadable QR images and printable PDFs containing the greeting and QR code via ReportLab."
+      ]
+    },
+    {
+      "title": "Payment workflow",
+      "bullets": [
+        "Integrate Stripe Checkout sessions and transaction metadata.",
+        "Verify payment state for protected downloads."
+      ]
+    },
+    {
+      "title": "Data, deployment and security",
+      "bullets": [
+        "Use SQLAlchemy models with SQLite and PostgreSQL configuration.",
+        "Include Render deployment configuration and Gunicorn startup support.",
+        "Implement CSRF protection, rate-limiting components and separate public recipient identifiers from private creator access."
+      ]
+    }
+  ],
+  "challenges": [
+    "AI availability should not prevent creators from drafting a card.",
+    "Public sharing requires separation between recipient access and creator controls.",
+    "Payment-protected downloads require verification of the payment state."
+  ],
+  "scopeNote": "This is an MVP under active development. Gift-card fulfillment, full authentication, production monitoring and further compliance/security hardening are not claimed as complete."
 }

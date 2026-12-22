@@ -2,13 +2,14 @@
   "id": "fanuc-alerting",
   "type": "AUTOMATION & NOTIFICATIONS",
   "title": "FANUC Machine Alerting",
-  "description": "SQL-based alerts consume existing FANUC status records in RDS, evaluate downtime and missing-status conditions, and route Teams notifications by shop cell.",
+  "description": "Targeted shop-cell notifications for prolonged machine interruptions and missing status updates, built on existing FANUC records in RDS.",
   "tags": [
-    "Python",
     "SQL",
-    "MySQL / RDS",
+    "Python",
+    "MySQL",
+    "AWS RDS",
     "Microsoft Teams",
-    "Automation"
+    "Laravel Notification Scheduler"
   ],
   "previewType": "pipeline",
   "previewClass": "preview-two",
@@ -18,9 +19,9 @@
     "Alert rules",
     "Teams"
   ],
-  "architecture": "Existing FANUC data in RDS supplies the input. A SQL view combines current status, historical modes and downtime records; alert logic evaluates conditions and sends Teams notifications through the notification scheduler.",
-  "problem": "Manufacturing teams need targeted alerts for machines with extended downtime or missing status data.",
-  "solution": "Queries existing machine data, applies downtime and missing-status alert conditions, excludes records with documented downtime reasons, and routes relevant notifications to shop cells.",
+  "architecture": "The pre-existing FANUC ingestion system supplies machine records in RDS. My SQL view combines current status, historical operating modes and downtime records; alert logic evaluates prolonged conditions and missing updates. Results are grouped by machine mode and shop cell, formatted with useful context, then delivered via Teams through scheduled Python logic and the Laravel notification scheduler.",
+  "problem": "Prolonged machine Alarm, Stop or Hold conditions may require follow-up, but known downtime and stale status should be distinguished from unexplained interruptions. Shop teams need relevant information without manually scanning every machine.",
+  "solution": "I created a consolidated SQL view and alert rules over the existing machine data. The workflow identifies qualifying machine conditions, excludes documented downtime where appropriate, and sends targeted Teams notifications to the responsible shop cells.",
   "features": [
     "Combines current and historical status information with downtime records",
     "Evaluates Alarm, Stop and Hold conditions",
@@ -30,8 +31,49 @@
     "Includes elapsed time and alarm context in notifications",
     "Integrated with the notification scheduler"
   ],
-  "contribution": "Built SQL views, alert conditions and routing logic using existing RDS data. I did not develop the upstream FANUC machine-to-RDS ingestion pipeline.",
-  "outcome": "Helps relevant manufacturing groups identify prolonged downtime and missing status updates. Total machine count and polling frequency are not published.",
+  "contribution": "Developed the SQL status view, downtime and missing-status alert logic, presentation and shop-cell routing. The upstream FANUC machine-to-RDS ingestion pipeline was not developed by me.",
+  "outcome": "Makes prolonged interruptions and missing updates more visible to manufacturing groups and helps teams investigate conditions with relevant context.",
   "order": 4,
-  "featured": false
+  "featured": false,
+  "metrics": [
+    {
+      "value": "6",
+      "label": "Shop-cell alert routes"
+    }
+  ],
+  "technicalSections": [
+    {
+      "title": "Status aggregation",
+      "bullets": [
+        "Consolidate current machine status, historical mode information and downtime records into a SQL view.",
+        "Use the existing RDS records as the input; no machine-side connectivity or upstream ingestion is part of this project."
+      ]
+    },
+    {
+      "title": "Alert conditions and exclusions",
+      "bullets": [
+        "Evaluate extended Alarm, Stop and Hold conditions and detect machines with no recent status update.",
+        "Exclude machines with recorded downtime reasons and exclude Alarm records lacking alarm details where applicable."
+      ]
+    },
+    {
+      "title": "Team routing and presentation",
+      "bullets": [
+        "Segment alerts across six shop cells so the relevant group receives actionable machine information.",
+        "Group results by machine mode; present machine IDs, alarm context, cell and elapsed duration in readable days, hours and minutes."
+      ]
+    },
+    {
+      "title": "Scheduling",
+      "bullets": [
+        "Use scheduled processing and integrate the alert logic with the configurable notification scheduler for ongoing maintenance."
+      ]
+    }
+  ],
+  "challenges": [
+    "Raw machine state alone does not distinguish known downtime from an unexplained interruption.",
+    "Incomplete or stale status data needs separate treatment.",
+    "Routing by shop cell reduces irrelevant notifications."
+  ],
+  "scopeNote": "The project consumes existing FANUC data. Machine count, polling frequency, internal rule thresholds and response-time improvements are not published."
 }

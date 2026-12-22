@@ -2,15 +2,17 @@
   "id": "notification-scheduler",
   "type": "APPLICATION DEVELOPMENT",
   "title": "Automated Notification Scheduler",
-  "description": "Configurable Laravel automation platform for scheduled SQL-driven notifications, Teams Adaptive Cards, and HTML email delivery.",
+  "description": "A configurable Laravel platform for scheduling SQL-driven business notifications, conditional delivery, and execution history across Teams and email.",
   "tags": [
     "Laravel",
     "PHP",
-    "MySQL / RDS",
     "SQL",
+    "MySQL",
+    "AWS RDS",
+    "Docker",
     "Microsoft Teams",
-    "Email",
-    "Docker"
+    "Adaptive Cards",
+    "HTML / JSON"
   ],
   "previewType": "pipeline",
   "previewClass": "preview-three",
@@ -20,9 +22,9 @@
     "Rules",
     "Deliver"
   ],
-  "architecture": "Laravel/PHP coordinates schedules and notification execution, stores settings and execution history in MySQL/RDS, and delivers messages through Teams webhooks and email. Docker supports deployment.",
-  "problem": "Standalone notification scripts are difficult to manage as queries, schedules and recipients change.",
-  "solution": "A central application allows users to configure SQL-based notifications and delivery conditions, preview messages, execute manually, and review past runs.",
+  "architecture": "Laravel/PHP coordinates scheduling and SQL execution using configured database connections, with MySQL/RDS storing notification definitions and run history. Query results are evaluated against delivery policies and formatted into Microsoft Teams Adaptive Cards or HTML email. Docker supports deployment.",
+  "problem": "Independently maintained alert scripts require code changes when schedules, delivery rules or formats change. Administrators need a centralized way to configure, test and troubleshoot notifications.",
+  "solution": "I built a notification application that separates query configuration, scheduling, result evaluation, message formatting, delivery and run history. Routine scheduling and formatting changes can be made through the application rather than modifying separate scripts.",
   "features": [
     "Time, interval, weekday and time-zone scheduling",
     "Result-change, nonempty-result and row-level repeat conditions",
@@ -30,8 +32,50 @@
     "Custom Teams Adaptive Cards and HTML emails",
     "Execution history, retry handling and failure logging"
   ],
-  "contribution": "Developed the configurable scheduler, notification configuration interface, delivery logic and execution history.",
-  "outcome": "Consolidates independently maintained alerts into a configurable workflow and makes execution results easier to review.",
+  "contribution": "Designed and developed the application, visual and JSON-based configuration, time-zone-aware scheduling, conditional and repeat delivery policies, notification formatting, testing and logging workflows.",
+  "outcome": "Centralizes reusable alert logic, reduces maintenance of individually scheduled scripts, and gives support teams one location to configure, test and investigate notifications.",
   "order": 3,
-  "featured": true
+  "featured": true,
+  "technicalSections": [
+    {
+      "title": "Notification configuration",
+      "bullets": [
+        "Create and edit SQL-based alerts, select data connections and configure delivery channels.",
+        "Use a visual configurator or JSON definitions to manage alert behavior and message configuration."
+      ]
+    },
+    {
+      "title": "Time-aware scheduling",
+      "bullets": [
+        "Support scheduled times, recurring intervals, selected weekdays, time zones and calendar restrictions.",
+        "Enable or pause notifications and execute them manually when needed."
+      ]
+    },
+    {
+      "title": "Conditional delivery",
+      "bullets": [
+        "Send after every successful run, only when rows exist, or when query results change.",
+        "Track individual records and repeat notifications after a configured interval rather than sending uncontrolled duplicates."
+      ]
+    },
+    {
+      "title": "Formatting and execution",
+      "bullets": [
+        "Create tables, group results, customize column labels, and support detailed Adaptive Cards and HTML emails.",
+        "Preview notifications, use Run Now controls, and record execution status, row counts, retries and failures.",
+        "Execute notification queries using read-only database transactions."
+      ]
+    },
+    {
+      "title": "Integrated operational use cases",
+      "bullets": [
+        "Support FANUC status alerts, setup-labor alerts, ETL freshness and failure notifications, and MTR review reminders."
+      ]
+    }
+  ],
+  "challenges": [
+    "Different business alerts require different schedules, output formats and send conditions.",
+    "Row-level repeat policies help control repetitive messages while retaining visibility.",
+    "Execution history and previews make SQL and delivery failures easier to investigate."
+  ]
 }

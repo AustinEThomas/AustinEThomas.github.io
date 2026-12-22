@@ -1,12 +1,14 @@
 {
   "type": "BUSINESS INTELLIGENCE",
   "title": "Sales Analytics & Reporting",
-  "description": "Business intelligence and supporting data integrations for sales, bookings, lost sales, and operational performance.",
+  "description": "Sales data integration and Power BI reporting support, including investigation of source-system booking discrepancies.",
   "tags": [
     "Power BI",
+    "Python",
     "SQL",
     "AWS RDS",
     "TBE APIs",
+    "Excel",
     "Data Modeling"
   ],
   "previewType": "image",
@@ -16,9 +18,9 @@
   "link": "https://github.com/AustinEThomas/sales-analytics-dashboard",
   "linkText": "View Project →",
   "id": "sales-analytics",
-  "architecture": "TBE API data and SQL/RDS reporting datasets support management analytics in Power BI. The existing portfolio dashboard uses fictional sample data.",
-  "problem": "Management reporting requires consistent sales information across orders, bookings and lost sales.",
-  "solution": "Integrated relevant TBE datasets into RDS, investigated discrepancies in bookings reports and supported Power BI management reporting.",
+  "architecture": "Python and TBE APIs retrieve sales orders, comments and lost-sales records. SQL and MySQL/RDS centralize reusable datasets for analysis and Power BI reporting. The portfolio dashboard illustrates reporting capabilities with fictional data.",
+  "problem": "Sales and management reporting needs consistent order and booking data, yet disconnected exports and different order-date definitions can create conflicting totals.",
+  "solution": "I integrated sales-related source data into RDS, supported Power BI reporting and investigated inconsistencies between ERP exports and API-derived bookings.",
   "features": [
     "Sales order, bookings and lost-sales datasets",
     "Lost-sales reasons, product, order, price and cost data",
@@ -26,8 +28,38 @@
     "Investigation of different order-date definitions",
     "Portfolio dashboard demonstrating executive KPIs and interactive trends"
   ],
-  "contribution": "Developed reporting datasets, integrated sales-related API data, investigated data discrepancies and supported dashboard reporting.",
-  "outcome": "Improved availability and understanding of sales-related reporting data. The portfolio dashboard is an illustrative sample; specific production dashboard metrics and audience are not claimed.",
+  "contribution": "Developed sales-related integration and reporting datasets, supported Power BI reporting, and investigated booking discrepancies affecting data interpretation.",
+  "outcome": "Improved availability of sales data and clarified source-system limitations affecting reporting accuracy.",
   "order": 7,
-  "featured": false
+  "featured": false,
+  "technicalSections": [
+    {
+      "title": "Data integration",
+      "bullets": [
+        "Retrieve sales-order records and include associated order comments.",
+        "Ingest lost-sales information, including order and product attributes, reason, price and cost.",
+        "Centralize sales and supporting manufacturing datasets in RDS."
+      ]
+    },
+    {
+      "title": "Reporting support",
+      "bullets": [
+        "Support management and operational reporting in Power BI.",
+        "Develop and integrate useful charts, reporting measures and datasets."
+      ]
+    },
+    {
+      "title": "Bookings reconciliation",
+      "bullets": [
+        "Investigate why the ERP bookings report and API-derived results differ.",
+        "Identify the ERP report's use of Original Order Date and limitations in reproducing the report from available API date fields.",
+        "Document the limitation rather than representing conflicting totals as interchangeable."
+      ]
+    }
+  ],
+  "challenges": [
+    "Different date definitions can produce different booking totals even when the underlying records are related.",
+    "Data integration needs business context to ensure reports interpret source fields consistently."
+  ],
+  "scopeNote": "The screenshot demonstrates a fictional portfolio reporting example. Exact production dashboard counts, audience, measures and usage are not claimed."
 }
