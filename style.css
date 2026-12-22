@@ -1164,3 +1164,25 @@ body.menu-open .site-header {
     font-size:.8rem;
     font-weight:600;
 }
+
+/* Portfolio case studies */
+.hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 36px; }
+.project-card { display: flex; flex-direction: column; }
+.project-content { display: flex; flex: 1; flex-direction: column; }
+.project-actions { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: auto; }
+.pipeline { max-width: 100%; gap: 6px; }
+.pipeline div { width: 68px; min-width: 0; height: 66px; padding: 5px; text-align: center; overflow-wrap: anywhere; font-size: .75rem; }
+.portfolio-note { color: var(--text-muted); font-size: .9rem; margin-top: 28px; }
+.case-study { max-width: 900px; padding-top: 56px; padding-bottom: 70px; }
+.case-study h1 { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.12; margin: 18px 0; }
+.case-study h2 { font-size: 1.4rem; margin: 30px 0 10px; }
+.case-study .case-intro { font-size: 1.12rem; color: var(--text-muted); margin-bottom: 24px; }
+.case-study .project-preview { margin: 28px 0; border-radius: var(--radius-lg); }
+.case-study .project-preview img { max-width: 100%; max-height: 420px; object-fit: contain; }
+.case-study .case-flow { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 20px 0; }
+.case-flow strong { padding: 12px 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.case-study section { margin: 24px 0; }
+.case-study .project-tags { margin: 20px 0; }
+.case-study .case-images { display: grid; gap: 16px; margin: 28px 0; }
+.case-study .case-images img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; }
+@media(max-width:720px) { .hero-stats { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; } .case-study { padding-top: 32px; } }

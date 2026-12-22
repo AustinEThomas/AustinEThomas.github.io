@@ -1,24 +1,153 @@
 {
   "stats": [
     {
-      "value": "8+",
-      "label": "Power BI Dashboards"
+      "value": "4+",
+      "label": "Years of Experience"
     },
     {
-      "value": "10+",
+      "value": "8+",
+      "label": "Scheduled ETL Pipelines"
+    },
+    {
+      "value": "11+",
       "label": "API Integrations"
+    },
+    {
+      "value": "20+",
+      "label": "Database Tables"
+    },
+    {
+      "value": "6+",
+      "label": "Power BI Dashboards"
     },
     {
       "value": "8+",
       "label": "Python & Streamlit Apps"
-    },
-    {
-        "value": "$100K+",
-        "label": "Estimated Annual Savings"
     }
   ],
-
   "projects": [
+    {
+      "id": "mtr-extraction",
+      "type": "AI & APPLICATION DEVELOPMENT",
+      "title": "AI-Powered MTR Extraction Platform",
+      "description": "Transforms supplier material testing reports into structured, validated records with a human review workflow.",
+      "tags": [
+        "AI Extraction",
+        "Laravel",
+        "PHP",
+        "Python",
+        "MySQL"
+      ],
+      "previewType": "pipeline",
+      "previewClass": "preview-one",
+      "previewLabel": "Workflow overview",
+      "pipelineSteps": [
+        "PDF",
+        "Extract",
+        "Review"
+      ]
+    },
+    {
+      "id": "etl-integrations",
+      "type": "DATA ENGINEERING",
+      "title": "Manufacturing ETL & API Integrations",
+      "description": "Scheduled Python pipelines and REST APIs consolidate operational, financial, and workforce information into reporting databases.",
+      "tags": [
+        "Python",
+        "SQL",
+        "REST APIs",
+        "AWS RDS",
+        "ETL"
+      ],
+      "previewType": "pipeline",
+      "previewClass": "preview-two",
+      "previewLabel": "Workflow overview",
+      "pipelineSteps": [
+        "APIs",
+        "ETL",
+        "RDS"
+      ]
+    },
+    {
+      "id": "notification-scheduler",
+      "type": "APPLICATION DEVELOPMENT",
+      "title": "Automated Notification Scheduler",
+      "description": "A Laravel application for configuring recurring SQL-based alerts, Teams delivery and execution monitoring.",
+      "tags": [
+        "Laravel",
+        "PHP",
+        "SQL",
+        "Microsoft Teams"
+      ],
+      "previewType": "pipeline",
+      "previewClass": "preview-three",
+      "previewLabel": "Workflow overview",
+      "pipelineSteps": [
+        "SQL",
+        "Schedule",
+        "Teams"
+      ]
+    },
+    {
+      "id": "machine-monitoring",
+      "type": "DATA ENGINEERING & MONITORING",
+      "title": "Manufacturing Machine Monitoring",
+      "description": "SQL-based FANUC status and downtime reporting, historical data and notifications for stale machine updates.",
+      "tags": [
+        "SQL",
+        "Python",
+        "MySQL",
+        "Monitoring"
+      ],
+      "previewType": "pipeline",
+      "previewClass": "preview-two",
+      "previewLabel": "Workflow overview",
+      "pipelineSteps": [
+        "Status",
+        "History",
+        "Alerts"
+      ]
+    },
+    {
+      "id": "material-management",
+      "type": "APPLICATION DEVELOPMENT",
+      "title": "Material Management Application",
+      "description": "An internal application for reviewing, correcting and validating manufacturing material records.",
+      "tags": [
+        "Python",
+        "Streamlit",
+        "SQL",
+        "MySQL"
+      ],
+      "previewType": "pipeline",
+      "previewClass": "preview-three",
+      "previewLabel": "Workflow overview",
+      "pipelineSteps": [
+        "Records",
+        "Validate",
+        "Review"
+      ]
+    },
+    {
+      "id": "streamlit-manager",
+      "type": "APPLICATION DEVELOPMENT",
+      "title": "Application Server Manager",
+      "description": "Windows desktop utility for managing 10 Streamlit applications on a Python server.",
+      "tags": [
+        "Python",
+        "Streamlit",
+        "Windows",
+        "Automation"
+      ],
+      "previewType": "pipeline",
+      "previewClass": "preview-one",
+      "previewLabel": "Workflow overview",
+      "pipelineSteps": [
+        "Manager",
+        "Apps",
+        "Server"
+      ]
+    },
     {
       "type": "BUSINESS INTELLIGENCE",
       "title": "Sales Analytics Dashboard",
@@ -30,12 +159,12 @@
       ],
       "previewType": "image",
       "previewClass": "preview-one",
-      "image": "images/sales-analytics-dashboard.png",
+      "image": "projects/sales-analytics/sales-analytics-dashboard.png",
       "imageAlt": "Sales Analytics Dashboard overview showing sales KPIs, shipment trends, goals, and gross margin",
       "link": "https://github.com/AustinEThomas/sales-analytics-dashboard",
-      "linkText": "View Project →"
+      "linkText": "View Project →",
+      "id": "sales-analytics"
     },
-
     {
       "type": "APPLICATION DEVELOPMENT",
       "title": "Manufacturing Scheduler Tools",
@@ -49,20 +178,20 @@
       "previewClass": "preview-three",
       "images": [
         {
-          "src": "images/scheduler-rules-editor.png",
+          "src": "projects/manufacturing-scheduler/scheduler-rules-editor.png",
           "alt": "Machine Rules Editor used to manage manufacturing scheduling rules",
           "label": "Machine Rules"
         },
         {
-          "src": "images/scheduler-change-log.png",
+          "src": "projects/manufacturing-scheduler/scheduler-change-log.png",
           "alt": "Scheduler Change Log used to review and validate scheduling changes",
           "label": "Change Log"
         }
       ],
       "link": "https://github.com/AustinEThomas/manufacturing-scheduler-tools",
-      "linkText": "View Project →"
+      "linkText": "View Project →",
+      "id": "manufacturing-scheduler"
     },
-      
     {
       "type": "BUSINESS INTELLIGENCE",
       "title": "Customer Priority Dashboard",
@@ -74,10 +203,32 @@
       ],
       "previewType": "image",
       "previewClass": "preview-one",
-      "image": "images/customer-priority-dashboard.png",
+      "image": "projects/customer-priority/customer-priority-dashboard.png",
       "imageAlt": "Customer Priority Dashboard showing customer priorities, inventory availability, purchase orders, and operational KPIs",
       "link": "https://github.com/AustinEThomas/customer-priority-dashboard",
-      "linkText": "View Project →"
+      "linkText": "View Project →",
+      "id": "customer-priority"
+    },
+    {
+      "id": "quixcard",
+      "type": "PERSONAL PROJECT",
+      "title": "QuixCard",
+      "description": "AI-powered digital greeting and gift card platform with an interactive creator, payments integration and deployment workflows.",
+      "tags": [
+        "AI",
+        "REST APIs",
+        "Stripe",
+        "Render",
+        "GitHub Actions"
+      ],
+      "previewType": "pipeline",
+      "previewClass": "preview-three",
+      "previewLabel": "Workflow overview",
+      "pipelineSteps": [
+        "Create",
+        "Pay",
+        "Deliver"
+      ]
     }
   ]
 }

@@ -116,12 +116,12 @@ async function loadSiteData() {
 
         updateSiteStats([
             {
-                value: "6+",
-                label: "Power BI Dashboards"
+                value: "4+",
+                label: "Years of Experience"
             },
             {
-                value: "20+",
-                label: "Database Tables"
+                value: "8+",
+                label: "Scheduled ETL Pipelines"
             },
             {
                 value: "8+",
@@ -218,7 +218,10 @@ function createProjectCard(project) {
                     ${tags}
                 </div>
 
-                ${projectLink}
+                <div class="project-actions">
+                    ${project.id ? `<a class="project-link" href="projects/${encodeURIComponent(project.id)}/">View case study →</a>` : ""}
+                    
+                </div>
             </div>
         </article>
     `;
