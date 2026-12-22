@@ -11,7 +11,7 @@
     "Microsoft Graph",
     "JSON Schema"
   ],
-  "previewType": "pipeline",
+  "previewType": "image",
   "previewClass": "preview-one",
   "previewLabel": "Workflow overview",
   "pipelineSteps": [
@@ -34,5 +34,34 @@
   "contribution": "Developed the Laravel application, extraction integration, configuration and validation workflows, data persistence, scheduling, and human review interface.",
   "outcome": "Supports repeatable document processing, traceable source-to-output records, and human validation of extracted information. Time savings have not yet been quantified.",
   "order": 1,
-  "featured": true
+  "featured": true,
+  "images": [
+    {
+      "src": "projects/mtr-extraction/images/review-dashboard.png",
+      "alt": "Review dashboard — fictionalized demonstration screenshot",
+      "caption": "Search, filter, upload, queue, and review MTR records. Vendor and heat identifiers are fictional."
+    },
+    {
+      "src": "projects/mtr-extraction/images/run-settings.png",
+      "alt": "Pipeline and run settings — fictionalized demonstration screenshot",
+      "caption": "Scheduled processing, run state, execution logs, and download/extraction configurations. Dates are fictional."
+    },
+    {
+      "src": "projects/mtr-extraction/images/alert-settings.png",
+      "alt": "Review alert settings — fictionalized demonstration screenshot",
+      "caption": "Configure Teams review alerts, schedule reminders, and use an illustrative review URL."
+    },
+    {
+      "src": "projects/mtr-extraction/images/material-configuration.png",
+      "alt": "Material profile configuration — fictionalized demonstration screenshot",
+      "caption": "Configure material grade recognition, grouped extraction fields, and validation. Example counts and material settings are illustrative."
+    },
+    {
+      "src": "projects/mtr-extraction/images/column-configuration.png",
+      "alt": "Extraction field configuration — fictionalized demonstration screenshot",
+      "caption": "Manage field definitions, AI instructions, value mappings, and data validation."
+    }
+  ],
+  "image": "projects/mtr-extraction/images/review-dashboard.png",
+  "imageAlt": "Review dashboard — fictionalized demonstration screenshot"
 }
